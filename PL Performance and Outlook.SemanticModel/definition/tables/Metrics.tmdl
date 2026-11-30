@@ -25,14 +25,17 @@ table Metrics
 		isHidden
 		lineageTag: 4247d3b9-9e99-4dfa-ad18-07bb56bf804c
 
+	/// Actual amount for the P&L line in context, with costs shown positive. Ignores any filter on Scenario.
 	measure _Actual = CALCULATE([_Signed], REMOVEFILTERS(Scenario), Scenario[Scenario] = "Actual")
 		isHidden
 		lineageTag: fc22b548-777b-4d86-8b4e-62039a0f4087
 
+	/// Budget amount for the P&L line in context, with costs shown positive. Ignores any filter on Scenario.
 	measure _Budget = CALCULATE([_Signed], REMOVEFILTERS(Scenario), Scenario[Scenario] = "Budget")
 		isHidden
 		lineageTag: 699da883-6ded-40f0-beba-312da4dd096a
 
+	/// Forecast amount for the P&L line in context, with costs shown positive. Ignores any filter on Scenario.
 	measure _Forecast = CALCULATE([_Signed], REMOVEFILTERS(Scenario), Scenario[Scenario] = "Forecast")
 		isHidden
 		lineageTag: e3b88d4a-eace-4633-9ecb-5b72445fa102
@@ -80,10 +83,12 @@ table Metrics
 		formatString: #,0
 		lineageTag: f8c4478e-cbae-41e7-99b1-73b2c081c243
 
+	/// Actual for all twelve months of the year in context, ignoring any month or quarter filter. Includes November and December, which fall after the October close.
 	measure 'AC FY' = CALCULATE([_Actual], ALLEXCEPT('Date', 'Date'[Year]))
 		formatString: #,0
 		lineageTag: 2a69bdc1-f036-4a9e-8b49-5e5b1e6d95f3
 
+	/// Full-year forecast less full-year budget. Costs are shown positive, so a positive figure on a cost line is an overspend.
 	measure 'Var BUD' = [FC FY] - [BUD FY]
 		formatString: #,0
 		lineageTag: d7a68fc5-48dd-42e3-8190-d1e9da292f5a
@@ -93,50 +98,62 @@ table Metrics
 		formatString: 0.0%
 		lineageTag: db598b72-1893-4efb-a947-941e72967e5d
 
+	/// Actual less budget, January to the October close. Costs are shown positive, so a positive figure on a cost line is an overspend.
 	measure 'Var YTD' = [AC YTD] - [BUD YTD]
 		formatString: #,0
 		lineageTag: 20664922-f7ec-4542-9269-fe787a6423a6
 
+	/// Year-to-date variance divided by the absolute year-to-date budget, so a negative budget cannot flip the sign. Blank when the budget is zero.
 	measure 'Var YTD %' = DIVIDE([Var YTD], ABS([BUD YTD]))
 		formatString: 0.0%
 		lineageTag: 9ff34e71-7750-4753-a344-3a43f88aece4
 
+	/// Forecast less budget for the months still open, November and December. Costs are shown positive, so a positive figure on a cost line is an overspend.
 	measure 'Var to Go' = [FC to Go] - [BUD to Go]
 		formatString: #,0
 		lineageTag: 475e991f-88f9-4b25-8525-a7dbf8f4d62a
 
+	/// Change in year-to-date actual on the same January to October window a year earlier, divided by the absolute prior-year figure. Blank when there is no prior year.
 	measure 'YoY %' = DIVIDE([AC YTD] - [PY YTD], ABS([PY YTD]))
 		formatString: 0.0%
 		lineageTag: 98fed98f-6338-4306-845e-337868a3570d
 
+	/// Year-to-date actual for the Revenue line, whatever P&L line is in context. The denominator for margin rows.
 	measure '_Rev AC YTD' = CALCULATE([AC YTD], REMOVEFILTERS('P&L Line'), 'P&L Line'[PL Line] = "Revenue")
 		isHidden
 		lineageTag: 512dd903-f84b-497e-a67f-78a12c10ce95
 
+	/// Year-to-date budget for the Revenue line, whatever P&L line is in context. The denominator for margin rows.
 	measure '_Rev BUD YTD' = CALCULATE([BUD YTD], REMOVEFILTERS('P&L Line'), 'P&L Line'[PL Line] = "Revenue")
 		isHidden
 		lineageTag: 85fe95d6-bcd3-487a-a4b7-61beca012f25
 
+	/// Prior-year year-to-date actual for the Revenue line, whatever P&L line is in context. The denominator for margin rows.
 	measure '_Rev PY YTD' = CALCULATE([PY YTD], REMOVEFILTERS('P&L Line'), 'P&L Line'[PL Line] = "Revenue")
 		isHidden
 		lineageTag: 71280922-5d54-4697-a60d-45f12bf332b2
 
+	/// Full-year budget for the Revenue line, whatever P&L line is in context. The denominator for margin rows.
 	measure '_Rev BUD FY' = CALCULATE([BUD FY], REMOVEFILTERS('P&L Line'), 'P&L Line'[PL Line] = "Revenue")
 		isHidden
 		lineageTag: 0a255d1b-6041-485e-8511-60b5bc6e0135
 
+	/// Full-year forecast for the Revenue line, whatever P&L line is in context. The denominator for margin rows.
 	measure '_Rev FC FY' = CALCULATE([FC FY], REMOVEFILTERS('P&L Line'), 'P&L Line'[PL Line] = "Revenue")
 		isHidden
 		lineageTag: 34a77b79-2caf-43ce-b28a-9c746b605d77
 
+	/// Forecast for November and December for the Revenue line, whatever P&L line is in context. The denominator for margin rows.
 	measure '_Rev FC to Go' = CALCULATE([FC to Go], REMOVEFILTERS('P&L Line'), 'P&L Line'[PL Line] = "Revenue")
 		isHidden
 		lineageTag: 24f92132-0777-432c-b335-973b90e678fd
 
+	/// Budget for November and December for the Revenue line, whatever P&L line is in context. The denominator for margin rows.
 	measure '_Rev BUD to Go' = CALCULATE([BUD to Go], REMOVEFILTERS('P&L Line'), 'P&L Line'[PL Line] = "Revenue")
 		isHidden
 		lineageTag: a5c13c09-550d-4275-9ff1-7bb11125678a
 
+	/// Statement cell text for year-to-date actual: in $000 with negatives in brackets, or as a percentage of revenue on a margin row. Blank when zero.
 	measure 'AC YTD Fmt' =
 			VAR V = [AC YTD]
 			RETURN
@@ -147,6 +164,7 @@ table Metrics
 			    )
 		lineageTag: 6d4f66df-0eee-4257-89e0-4508f1127979
 
+	/// Statement cell text for year-to-date budget: in $000 with negatives in brackets, or as a percentage of revenue on a margin row. Blank when zero.
 	measure 'BUD YTD Fmt' =
 			VAR V = [BUD YTD]
 			RETURN
@@ -157,6 +175,7 @@ table Metrics
 			    )
 		lineageTag: 9b4bdd25-4578-47b2-9444-dafc9d9c6306
 
+	/// Statement cell text for prior-year year-to-date actual: in $000 with negatives in brackets, or as a percentage of revenue on a margin row. Blank when zero.
 	measure 'PY YTD Fmt' =
 			VAR V = [PY YTD]
 			RETURN
@@ -167,6 +186,7 @@ table Metrics
 			    )
 		lineageTag: c3df1138-2f9f-4771-a41b-2ce4e4e52c6c
 
+	/// Statement cell text for full-year budget: in $000 with negatives in brackets, or as a percentage of revenue on a margin row. Blank when zero.
 	measure 'BUD FY Fmt' =
 			VAR V = [BUD FY]
 			RETURN
@@ -177,6 +197,7 @@ table Metrics
 			    )
 		lineageTag: db256d33-a376-4b38-a7ce-19b525a01f91
 
+	/// Statement cell text for full-year forecast: in $000 with negatives in brackets, or as a percentage of revenue on a margin row. Blank when zero.
 	measure 'FC FY Fmt' =
 			VAR V = [FC FY]
 			RETURN
@@ -187,6 +208,7 @@ table Metrics
 			    )
 		lineageTag: 0d62fc41-6ed2-4274-b207-ce0ae087bcb0
 
+	/// Statement cell text for the November and December forecast: in $000 with negatives in brackets, or as a percentage of revenue on a margin row. Blank when zero.
 	measure 'FC to Go Fmt' =
 			VAR V = [FC to Go]
 			RETURN
@@ -197,6 +219,7 @@ table Metrics
 			    )
 		lineageTag: f48f7cb1-329b-4392-89ee-2a17dc7c2d18
 
+	/// Statement cell text for the November and December budget: in $000 with negatives in brackets, or as a percentage of revenue on a margin row. Blank when zero.
 	measure 'BUD to Go Fmt' =
 			VAR V = [BUD to Go]
 			RETURN
@@ -220,6 +243,7 @@ table Metrics
 			    )
 		lineageTag: e607905b-bf37-4432-b12d-79ac34eb4991
 
+	/// Statement cell text for the year-to-date variance to budget: signed $000, blank when zero. On a margin row it is the move in the margin, in percentage points.
 	measure 'Var YTD Fmt' =
 			VAR V = [Var YTD]
 			VAR MarginMove = DIVIDE([AC YTD], [_Rev AC YTD]) - DIVIDE([BUD YTD], [_Rev BUD YTD])
@@ -231,6 +255,7 @@ table Metrics
 			    )
 		lineageTag: aed35350-4e1a-4fdb-ab48-0dfcf92e6fd0
 
+	/// Statement cell text for the November and December variance to budget: signed $000, blank when zero. On a margin row it is the move in the margin, in percentage points.
 	measure 'Var to Go Fmt' =
 			VAR V = [Var to Go]
 			VAR MarginMove = DIVIDE([FC to Go], [_Rev FC to Go]) - DIVIDE([BUD to Go], [_Rev BUD to Go])
@@ -251,6 +276,7 @@ table Metrics
 			)
 		lineageTag: 2b15e88d-2bfa-488f-a598-f8210d0aa41f
 
+	/// Statement cell text for the year-to-date variance to budget as a signed percentage. Blank on margin rows.
 	measure 'Var YTD % Fmt' =
 			IF(
 			    SELECTEDVALUE('P&L Line'[Row Type]) = "Margin",
@@ -259,6 +285,7 @@ table Metrics
 			)
 		lineageTag: 089e1889-348a-4906-9f4d-16187f27cf6f
 
+	/// Statement cell text for the year-on-year change as a signed percentage. Blank on margin rows.
 	measure 'YoY % Fmt' =
 			IF(
 			    SELECTEDVALUE('P&L Line'[Row Type]) = "Margin",
@@ -267,24 +294,28 @@ table Metrics
 			)
 		lineageTag: f66cecee-c296-40b3-9b69-51942e002b96
 
+	/// Font colour for the full-year variance to budget: green when favourable, red when adverse, grey when nil. Favourable means more income or less cost than budget.
 	measure '_Var BUD Colour' =
 			VAR Favourable = [Var BUD] * SELECTEDVALUE('P&L Line'[Display Sign], 1)
 			RETURN SWITCH(TRUE(), Favourable > 0, "#186A4B", Favourable < 0, "#B3261E", "#5B6470")
 		isHidden
 		lineageTag: 53a9e108-a421-42aa-82b7-ff0d4c8fb868
 
+	/// Font colour for the year-to-date variance to budget: green when favourable, red when adverse, grey when nil. Favourable means more income or less cost than budget.
 	measure '_Var YTD Colour' =
 			VAR Favourable = [Var YTD] * SELECTEDVALUE('P&L Line'[Display Sign], 1)
 			RETURN SWITCH(TRUE(), Favourable > 0, "#186A4B", Favourable < 0, "#B3261E", "#5B6470")
 		isHidden
 		lineageTag: 556f414b-6952-4069-a9a7-b8c8900d6bab
 
+	/// Font colour for the November and December variance to budget: green when favourable, red when adverse, grey when nil. Favourable means more income or less cost than budget.
 	measure '_Var to Go Colour' =
 			VAR Favourable = [Var to Go] * SELECTEDVALUE('P&L Line'[Display Sign], 1)
 			RETURN SWITCH(TRUE(), Favourable > 0, "#186A4B", Favourable < 0, "#B3261E", "#5B6470")
 		isHidden
 		lineageTag: a07e5035-63ec-40ad-ad8b-5015fa4cf63b
 
+	/// Font colour for the year-on-year change: green when favourable, red when adverse, grey when nil. Favourable means more income or less cost than the prior year.
 	measure '_YoY Colour' =
 			VAR Favourable = ([AC YTD] - [PY YTD]) * SELECTEDVALUE('P&L Line'[Display Sign], 1)
 			RETURN SWITCH(TRUE(), Favourable > 0, "#186A4B", Favourable < 0, "#B3261E", "#5B6470")
@@ -303,22 +334,27 @@ table Metrics
 		isHidden
 		lineageTag: d4a3bf47-322e-42f6-8e1a-87e3fe770bb9
 
+	/// Full-year forecast revenue in $000, whatever P&L line is in context. Shown on the statement page's KPI strip.
 	measure 'KPI Revenue FC' = DIVIDE(CALCULATE([FC FY], REMOVEFILTERS('P&L Line'), 'P&L Line'[PL Line] = "Revenue"), 1000)
 		formatString: #,0
 		lineageTag: d9eb6729-c1e3-43ab-b4d1-eadd9814eaeb
 
+	/// Full-year forecast EBITDA in $000, whatever P&L line is in context. Shown on the statement page's KPI strip.
 	measure 'KPI EBITDA FC' = DIVIDE(CALCULATE([FC FY], REMOVEFILTERS('P&L Line'), 'P&L Line'[PL Line] = "EBITDA"), 1000)
 		formatString: #,0
 		lineageTag: bd1af212-22ca-41a4-85ba-7e01f39f8d50
 
+	/// Full-year forecast EBITDA less budget EBITDA, in $000. Negative means the year is forecast to land below budget. Used on the KPI strip and the business unit bar chart.
 	measure 'KPI EBITDA Var BUD' = DIVIDE(CALCULATE([Var BUD], REMOVEFILTERS('P&L Line'), 'P&L Line'[PL Line] = "EBITDA"), 1000)
 		formatString: +#,0;-#,0;0
 		lineageTag: 45b62063-50eb-4880-8f60-f7b49d942c21
 
+	/// Full-year forecast net income in $000, whatever P&L line is in context. Shown on the statement page's KPI strip.
 	measure 'KPI Net Income FC' = DIVIDE(CALCULATE([FC FY], REMOVEFILTERS('P&L Line'), 'P&L Line'[PL Line] = "Net Income"), 1000)
 		formatString: #,0
 		lineageTag: 0c3f9407-4b6a-4ec8-9cad-ca1ed90461f9
 
+	/// Full-year forecast gross profit divided by full-year forecast revenue.
 	measure 'KPI Gross Margin FC' =
 			DIVIDE(
 			    CALCULATE([FC FY], REMOVEFILTERS('P&L Line'), 'P&L Line'[PL Line] = "Gross Profit"),
@@ -327,6 +363,7 @@ table Metrics
 		formatString: 0.0%
 		lineageTag: 88ed6205-879a-4626-a7c1-a18771a28a48
 
+	/// Full-year forecast EBITDA divided by full-year forecast revenue. Shown on the statement page's KPI strip.
 	measure 'KPI EBITDA Margin FC' =
 			DIVIDE(
 			    CALCULATE([FC FY], REMOVEFILTERS('P&L Line'), 'P&L Line'[PL Line] = "EBITDA"),
@@ -341,10 +378,12 @@ table Metrics
 		formatString: #,0
 		lineageTag: 4fd5c330-bdd6-4220-b315-329a55de01a0
 
+	/// Budget in $000 for the months in context, with costs shown positive. The budget line on the statement page's monthly chart.
 	measure 'Budget (month)' = DIVIDE([_Budget], 1000)
 		formatString: #,0
 		lineageTag: 21d35f5f-ea26-4fae-aa28-988218107fd8
 
+	/// Forecast in $000 for the months in context, with costs shown positive. The forecast line on the statement page's monthly chart.
 	measure 'Forecast (month)' = DIVIDE([_Forecast], 1000)
 		formatString: #,0
 		lineageTag: e3ed41fb-033a-48ce-8613-e8500b5f5ac7
@@ -393,10 +432,10 @@ table Metrics
 	/// Spells out the basis of the numbers on screen so the statement is never read out of context.
 	measure 'Report Basis' =
 			VAR Y = SELECTEDVALUE('Date'[Year], 2020)
-			VAR Units = COUNTROWS(ALLSELECTED('Business Unit'[Business Unit]))
-			VAR Scope = IF(Units = 7, "all business units", Units & " of 7 business units")
+			VAR UnitCount = COUNTROWS(ALLSELECTED('Business Unit'[Business Unit]))
+			VAR ScopeText = IF(UnitCount = 7, "all business units", UnitCount & " of 7 business units")
 			RETURN
-			    "FY" & Y & "  |  actuals through October + forecast  |  " & Scope & "  |  $000"
+			    "FY" & Y & "  |  actuals through October + forecast  |  " & ScopeText & "  |  $000"
 		lineageTag: 45393888-225b-40b1-a870-ecd4e3ef833f
 
 	column Placeholder

@@ -234,6 +234,24 @@ already printed in this README's verification block and visible in the screensho
 month, and EBITDA variance across seven territories - an aggregate summary of a 27,909-line ledger,
 with no GL posting and no account-level figure in it.
 
+### Metric definitions: the model documents itself
+
+![Metric definitions page](screenshots/definitions.png)
+
+The last page is a data dictionary nobody maintains. Three calculated tables read the model's own
+metadata with `INFO.VIEW.MEASURES()` at refresh, so the page lists every measure with the
+description stored on it, its formula line by line, the measures it is built from and everything
+that calls it. Pick a measure and it says what else moves if that measure changes.
+
+- 130 measures, all with a written description (83 had none before this page). The
+  build fails on a measure without one.
+- 254 calls from one measure to another, found in DAX by searching each formula for the other
+  names. The same parse written independently in Python finds the same 254.
+- The formula is split into one row per line (`PATHITEM` over the line breaks) because a formula
+  in a single cell cannot scroll.
+
+The page is a kit, `etl/milestone_dictionary.py`; the per-report part is `etl/definitions_config.py`.
+
 ## Rebuilding
 
 Download [the dataset](https://www.kaggle.com/datasets/irfansharif/generalledger), put

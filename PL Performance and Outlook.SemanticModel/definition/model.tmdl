@@ -23,6 +23,10 @@ ref table 'Plan Metrics'
 ref table 'Plan Comparison'
 ref table 'Plan Chart Line'
 ref table 'Account Ranking'
+ref table 'Model Dictionary'
+ref table 'Model Code'
+ref table 'Model Lineage'
+ref table 'Dictionary Metrics'
 
 ref cultureInfo en-GB
 

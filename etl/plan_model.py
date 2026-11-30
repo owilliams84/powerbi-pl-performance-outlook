@@ -24,6 +24,9 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import milestone_dictionary
+from dictionary_config import DICTIONARY
+
 from milestone_pbir import (
     BAD, GOOD, INK, NAVY, RULE, add_table_refs, card, disconnected_table_tmdl, diverging_bar,
     empty_card, indent, measure, measure_table_tmdl, money as _money, pct, pp, rank_measure,
@@ -415,6 +418,10 @@ def main() -> None:
         write_lines(TABLES / f"{name}.tmdl", disconnected_table_tmdl(name, doc_text, columns, rows, tag))
     add_table_refs(MODEL, [ENTITY, *DISCONNECTED], after="ref table 'Report View'")
     print(f"{ENTITY}: {n} measures; toggle tables: {', '.join(DISCONNECTED)}")
+    # The Metric definitions page: a description on every measure (the hand-written Metrics table
+    # included), three calculated tables over the model's own metadata, and the page's measures.
+    milestone_dictionary.install_model(
+        TABLES.parent, DICTIONARY, tagger("2f1d5c7a-8e4b-4a3d-9c6e-7b8a1d2e3f40", "dictionary"))
 
 
 if __name__ == "__main__":

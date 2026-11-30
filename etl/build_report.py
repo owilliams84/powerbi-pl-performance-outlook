@@ -13,7 +13,9 @@ import os
 import shutil
 import time
 
+import milestone_dictionary
 import plan_page
+from dictionary_config import DICTIONARY
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -633,12 +635,14 @@ def main():
     # Page 02 lives in its own module: it is built from design/plan-mockup.html with the
     # milestone-report-design helpers, and its measures come from etl/plan_model.py.
     plan, plan_visuals, plan_bookmarks = plan_page.build()
+    # Page 03 is the model's own data dictionary, from etl/milestone_dictionary.py.
+    definitions, definitions_visuals = milestone_dictionary.build_page(DICTIONARY)
     write_json(os.path.join(DEFN, "pages", "pages.json"), {
         "$schema": V_PAGES,
-        "pageOrder": [page["name"], plan["name"]],
+        "pageOrder": [page["name"], plan["name"], definitions["name"]],
         "activePageName": page["name"],
     })
-    for pg, vs in ((page, visuals), (plan, plan_visuals)):
+    for pg, vs in ((page, visuals), (plan, plan_visuals), (definitions, definitions_visuals)):
         write_json(os.path.join(DEFN, "pages", pg["name"], "page.json"), pg)
         for v in vs:
             write_json(os.path.join(DEFN, "pages", pg["name"], "visuals", v["name"], "visual.json"), v)
@@ -652,7 +656,7 @@ def main():
         "items": [{"name": bm["name"]} for bm in plan_bookmarks],
     })
 
-    print(f"Wrote 2 pages, {len(visuals) + len(plan_visuals)} visuals, "
+    print(f"Wrote 3 pages, {len(visuals) + len(plan_visuals) + len(definitions_visuals)} visuals, "
           f"{len(plan_bookmarks)} bookmarks to {REPORT}")
 
 
