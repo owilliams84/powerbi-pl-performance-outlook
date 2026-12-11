@@ -294,8 +294,8 @@ uses and prints the offending document and line number.
 The model finds the CSVs through the `Data Folder` expression in
 `PL Performance and Outlook.SemanticModel/definition/expressions.tmdl`. It is an **absolute path**,
 so after cloning, point it at your own copy of `data/` before refreshing: it is the only path in
-the project and nothing else needs changing. The value committed here is the author's own clone;
-it will not exist on your machine.
+the project and nothing else needs changing. The value committed here, `C:\PL-Performance-Outlook\data`,
+is a placeholder: clone to that folder or change it.
 
 A PBIP opens with its partitions in a NoData state, so refresh before reading any figure on screen.
 
