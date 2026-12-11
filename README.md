@@ -138,12 +138,20 @@ and with a panel slicer pinned.
 The page shows year-to-date totals for each of the 26 accounts across all business units. As with
 the statement, that is an aggregate of the ledger; no posting-level data is in this repository.
 
+## About and How to use
+
+The report opens on two pages in front of the statement: **About** (what each page answers, the
+data, and a coverage line from the hidden `About Data Coverage` measure) and **How to use**
+(getting around, filtering, each page's interactions and what the colours mean). Both are built
+by `etl/report_help.py`; the text about this report is in `etl/build_report.py`. The page order
+is About, How to use, P&L Statement, Against Plan, Definitions.
+
 ## Layout
 
 ```
 PL Performance and Outlook.pbip
 ├── PL Performance and Outlook.SemanticModel/   TMDL: 13 tables, 121 measures, 5 relationships
-├── PL Performance and Outlook.Report/          PBIR: 2 pages, 40 visuals, 2 bookmarks, theme, mark
+├── PL Performance and Outlook.Report/          PBIR: 5 pages, 84 visuals, 2 bookmarks, theme, mark
 ├── data/                                       not committed - see "Where the data comes from"
 ├── design/                                     the HTML mockup page 02 was built from
 ├── web/pl-performance-outlook.json             the aggregate summary the website page reads
@@ -153,6 +161,7 @@ PL Performance and Outlook.pbip
     ├── build_report.py                         generates every PBIR visual, the theme and the band
     ├── plan_model.py                           generates page 02's measure table and toggle tables
     ├── plan_page.py                            page 02's visuals and filter-panel bookmarks
+    ├── report_help.py                          the About and How to use pages (vendored library)
     ├── milestone_pbir.py                       shared report/DAX/TMDL helpers (vendored library)
     ├── comparison_expected.py                  page 02's figures from the CSVs, in pandas
     ├── verify_plan.ps1                         the same figures read back from the live model
@@ -243,7 +252,7 @@ metadata with `INFO.VIEW.MEASURES()` at refresh, so the page lists every measure
 description stored on it, its formula line by line, the measures it is built from and everything
 that calls it. Pick a measure and it says what else moves if that measure changes.
 
-- 130 measures, all with a written description (83 had none before this page). The
+- 131 measures, all with a written description (83 had none before this page). The
   build fails on a measure without one.
 - 254 calls from one measure to another, found in DAX by searching each formula for the other
   names. The same parse written independently in Python finds the same 254.

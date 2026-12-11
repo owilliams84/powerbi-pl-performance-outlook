@@ -438,6 +438,31 @@ table Metrics
 			    "FY" & Y & "  |  actuals through October + forecast  |  " & ScopeText & "  |  $000"
 		lineageTag: 45393888-225b-40b1-a870-ecd4e3ef833f
 
+	/// Report helper: one line for the About page saying what the data covers - the months of ledger actuals, the years with a budget and forecast, and the year-to-date window - worked out from the data so it never goes stale.
+	measure 'About Data Coverage' =
+			VAR _firstActual = CALCULATE ( MIN ( Financials[Date] ), REMOVEFILTERS (), Financials[Scenario] = "Actual" )
+			VAR _lastActual = CALCULATE ( MAX ( Financials[Date] ), REMOVEFILTERS (), Financials[Scenario] = "Actual" )
+			VAR _firstPlan = CALCULATE ( MIN ( Financials[Date] ), REMOVEFILTERS (), Financials[Scenario] = "Budget" )
+			VAR _lastPlan = CALCULATE ( MAX ( Financials[Date] ), REMOVEFILTERS (), Financials[Scenario] = "Budget" )
+			VAR _closeMonth = CALCULATE ( MAX ( 'Date'[Month No] ), REMOVEFILTERS (), 'Date'[Is YTD] = 1 )
+			VAR _plan =
+			    IF (
+			        NOT ISBLANK ( _firstPlan ),
+			        " · budget and forecast for " & YEAR ( _firstPlan )
+			            & IF ( YEAR ( _lastPlan ) > YEAR ( _firstPlan ), " to " & YEAR ( _lastPlan ) )
+			    )
+			RETURN
+			    IF (
+			        ISBLANK ( _lastActual ),
+			        "No ledger data loaded yet.",
+			        "Actuals from " & FORMAT ( _firstActual, "mmm yyyy" ) & " to " & FORMAT ( _lastActual, "mmm yyyy" )
+			            & _plan
+			            & " · year to date is Jan to " & FORMAT ( DATE ( 2000, _closeMonth, 1 ), "mmm" )
+			    )
+		isHidden
+		displayFolder: Report visuals
+		lineageTag: bbcbbb9a-dcfe-4a6c-89b5-b06ea3a8fdb0
+
 	column Placeholder
 		dataType: string
 		isHidden

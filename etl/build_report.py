@@ -12,9 +12,12 @@ import json
 import os
 import shutil
 import time
+from pathlib import Path
 
 import milestone_dictionary
+import milestone_pbir as mp
 import plan_page
+import report_help as rh
 from dictionary_config import DICTIONARY
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -434,6 +437,36 @@ def variance_chart(name, x, y, w, h, z):
 
 # ---------------------------------------------------------------- page assembly
 
+def brand_header(names, zs, title, ref):
+    """Band, mark, wordmark, page ref and title: page 01's header, shared with About and
+    How to use. names and zs are (band, mark, wordmark, ref, title)."""
+    band, mark, wordmark, ref_name, title_name = names
+    # Brand band. A textbox with a navy background rather than a shape - one fewer visual type
+    # to get right - with the registered mark and the wordmark sitting on top of it.
+    return [
+        textbox(band, 0, 0, CANVAS_W, 60, zs[0], [{
+            "value": " ", "textStyle": {"fontSize": "6px", "color": INK},
+        }], background=INK),
+        image(mark, 24, 12, 44, 38, zs[1], MARK_FILE),
+        textbox(wordmark, 76, 15, 260, 32, zs[2], [
+            {"value": "Milestone ", "textStyle": {"fontFamily": "Segoe UI", "fontSize": "15px",
+                                                  "fontWeight": "bold", "color": SURFACE}},
+            {"value": "BI", "textStyle": {"fontFamily": "Segoe UI", "fontSize": "15px",
+                                          "fontWeight": "bold", "color": GOLD}},
+        ]),
+        textbox(ref_name, 1016, 22, 400, 22, zs[3], [{
+            "value": ref,
+            "textStyle": {"fontFamily": "Consolas", "fontSize": "8px", "fontWeight": "bold",
+                          "color": GOLD, "letterSpacing": "2px"},
+        }], align="right"),
+        textbox(title_name, 24, 68, 700, 36, zs[4], [{
+            "value": title,
+            "textStyle": {"fontFamily": "Segoe UI", "fontSize": "22px", "fontWeight": "600",
+                          "color": INK},
+        }]),
+    ]
+
+
 def build_page():
     visuals = []
     z = 1000
@@ -443,29 +476,10 @@ def build_page():
         z += 1000
         return z
 
-    # Brand band. A textbox with a navy background rather than a shape - one fewer visual type
-    # to get right - with the registered mark and the wordmark sitting on top of it.
-    visuals.append(textbox("vBand0000000001", 0, 0, CANVAS_W, 60, nxt(), [{
-        "value": " ", "textStyle": {"fontSize": "6px", "color": INK},
-    }], background=INK))
-    visuals.append(image("vMark0000000001", 24, 12, 44, 38, nxt(), MARK_FILE))
-    visuals.append(textbox("vWordmark000001", 76, 15, 260, 32, nxt(), [
-        {"value": "Milestone ", "textStyle": {"fontFamily": "Segoe UI", "fontSize": "15px",
-                                              "fontWeight": "bold", "color": SURFACE}},
-        {"value": "BI", "textStyle": {"fontFamily": "Segoe UI", "fontSize": "15px",
-                                      "fontWeight": "bold", "color": GOLD}},
-    ]))
-    visuals.append(textbox("vRef0000000001", 1016, 22, 400, 22, nxt(), [{
-        "value": "01 / P&L STATEMENT",
-        "textStyle": {"fontFamily": "Consolas", "fontSize": "8px", "fontWeight": "bold",
-                      "color": GOLD, "letterSpacing": "2px"},
-    }], align="right"))
-
-    visuals.append(textbox("vTitle0000000001", 24, 68, 700, 36, nxt(), [{
-        "value": "Profit & Loss: Performance & Outlook",
-        "textStyle": {"fontFamily": "Segoe UI", "fontSize": "22px", "fontWeight": "600",
-                      "color": INK},
-    }]))
+    visuals += brand_header(("vBand0000000001", "vMark0000000001", "vWordmark000001",
+                             "vRef0000000001", "vTitle0000000001"),
+                            [nxt() for _ in range(5)],
+                            "Profit & Loss: Performance & Outlook", "01 / P&L STATEMENT")
 
     visuals.append(textbox("vBasis00000000001", 24, 104, 760, 24, nxt(), [{
         "value": "FY2020  |  actuals through October + forecast  |  all business units  |  $000",
@@ -546,6 +560,136 @@ def build_theme():
             }
         },
     }
+
+
+# ---------------------------------------------------------------- About and How to use
+# etl/report_help.py builds both pages; everything said about this report is here. The
+# interaction notes describe what build_page() and plan_page.py create: when an interaction
+# changes, change its line in the same edit.
+
+def help_masthead(slug, title, ref, period_measure=None, period_width=420):
+    """report_help's masthead hook: page 01's header, with the coverage line where page 01
+    puts its basis line."""
+    v = brand_header(tuple(f"v{k}{slug}" for k in ("Band", "Mark", "Wordmark", "Ref", "Title")),
+                     [50, 60, 70, 80, 90], title, ref)
+    if period_measure:
+        # 7.5pt is page 01's 10px basis line
+        v.append(mp.dynamic_text(f"vPeriod{slug}", 18, 104, period_width, 24, 92,
+                                 mp.Fields("Metrics").expr(period_measure), size=7.5, color=MUTED))
+    return v
+
+
+THEME = rh.Theme(text=INK, muted=MUTED, rule=RULE, card=SURFACE, primary=INK, on_primary=SURFACE,
+                 soft=PAPER, good=GOOD, neutral=MUTED, bad=BAD)
+
+HOW_TO = {
+    "statement": [
+        "Pick a view (YTD Performance, Full-Year Landing or Forecast Revision) to change the "
+        "statement's columns and their headings.",
+        "The KPI strip is the full-year forecast: revenue, EBITDA, EBITDA margin, EBITDA against "
+        "budget and net income.",
+        "Hover a business unit's bar for its EBITDA forecast.",
+        "Click a business unit's bar to filter the statement, the KPI strip and the monthly chart to it.",
+    ],
+    "plan": [
+        "Fiscal year picks 2019 or 2020; Compare with picks the budget or the prior year. One "
+        "button in each is always selected.",
+        "Filters opens a panel with Region and Business unit. Done, or a click outside it, closes "
+        "it. The line under the button lists what is applied.",
+        "Revenue and EBITDA on the line chart switch both monthly charts.",
+        "Top and Bottom on the account table show the 8 accounts that helped or cost profit most.",
+        "Hover a variance column for the actual and the comparison.",
+        "The titles and the summary line rewrite with each choice.",
+    ],
+}
+
+REPORT_INFO = rh.ReportInfo(
+    purpose="A P&L statement from a real general ledger: where 2020 stands at the October close, "
+            "where it will land, and why it is behind plan.",
+    audience="Finance and FP&A teams.",
+    data_notes=[
+        "Source: the General Ledger (Financial data set) on Kaggle, a real double-entry ledger of "
+        "27,909 lines. It is not in the repository.",
+        "Actuals are the ledger untouched, Jan 2018 to Dec 2020: 26 P&L accounts across 7 "
+        "business units (territories) in 3 regions.",
+        "Budget and forecast are generated from the actuals by stated, repeatable rules. There is "
+        "no budget or forecast for 2018.",
+        "The report is written as at the October close: year to date is Jan to Oct, and the "
+        "forecast covers Nov and Dec.",
+        "Figures are in $000. Costs print positive on the statement; a margin row's variance is in "
+        "percentage points.",
+        "Favourable means more income or less cost than the comparison, on both pages.",
+    ],
+    built_from="Generated from Python in etl/: the star schema, the report pages, the theme and the "
+               "page 02 and Definitions tables. Page 02 was mocked up in HTML first and its "
+               "figures checked against pandas.",
+    links=[("Read the case study", "https://www.milestonebi.com/pl-performance-outlook/"),
+           ("Read the source", "https://github.com/owilliams84/powerbi-pl-performance-outlook")],
+    coverage_measure="About Data Coverage",
+    getting_around=[
+        "Use the page tabs, or the Open page buttons on About.",
+        "Definitions lists every measure with its description, its formula and what it is built "
+        "from.",
+        "In Power BI Desktop, Ctrl+click a button; in the Service, a plain click.",
+        "Hover a bar, point or cell for its details.",
+    ],
+    filtering=[
+        "P&L Statement: Fiscal year, Region and Business unit at the top. The year starts on 2020.",
+        "Against Plan: Fiscal year and Compare with at the top; Region and Business unit are in "
+        "the Filters panel.",
+        "Each page keeps its own choices: a year picked on one page does not carry to the other.",
+        "2018 has actuals only, so on the statement its budget, forecast and variance columns are "
+        "blank.",
+        "The monthly revenue chart on page 01 always shows the Revenue line.",
+        "Click a bar, row or month to filter the rest of the page; click it again to clear.",
+    ],
+    colour_notes=[
+        "Statement variances: green is favourable, red adverse, grey nil.",
+        "Statement rows: subtotals in dark navy, margin rows in grey.",
+        "Monthly chart: actual is the solid navy line, budget light grey, forecast dashed gold.",
+        "Against Plan: green is ahead of the comparison and red behind; the comparison is the "
+        "dashed grey line.",
+        "Every variance also carries its sign, so colour is never the only cue.",
+    ],
+)
+
+
+def help_pages(statement_visuals, definitions_name):
+    """About and How to use, for pages 01 and 02. Definitions is the glossary, so it gets a
+    button rather than a card. The visual lists are written here: page 01's matrix, KPI strip
+    and slicers have no title, and every title on page 02 is a measure, so chart_titles finds
+    only page 01's two chart titles."""
+    pages = [
+        rh.PageInfo(
+            name="pgPLStatement", title="P&L Statement", ref="01",
+            question="Where does the year stand, and where will it land?",
+            audience="Finance and FP&A teams reviewing the year against budget.",
+            visuals=["View switcher: YTD Performance, Full-Year Landing, Forecast Revision",
+                     "KPI strip: the full-year forecast and EBITDA against budget",
+                     "The statement: 21 P&L lines, Revenue to Net Income"]
+                    + rh.chart_titles(statement_visuals)
+                    + ["Fiscal year, Region and Business unit slicers"],
+            how_to=HOW_TO["statement"]),
+        rh.PageInfo(
+            name=plan_page.PAGE_NAME, title="Against Plan", ref="02",
+            question="Why is the year behind plan, and where is the miss?",
+            audience="FP&A and the owners of each business unit's budget.",
+            visuals=["A summary line that rewrites with each choice",
+                     "Cards: revenue, EBITDA, business units ahead, accounts",
+                     "Revenue or EBITDA by month, actual against the comparison",
+                     "The monthly variance, actual less comparison",
+                     "EBITDA by business unit, sorted by variance",
+                     "The 8 accounts that helped or cost profit most",
+                     "Fiscal year and Compare with buttons, and a Filters panel"],
+            how_to=HOW_TO["plan"]),
+    ]
+    tables = os.path.join(ROOT, "PL Performance and Outlook.SemanticModel", "definition", "tables")
+    measures = rh.measure_docs([Path(tables, "Metrics.tmdl"), Path(tables, "Plan Metrics.tmdl")])
+    about = rh.about_page(mp, THEME, help_masthead, "pgAbout", "pgGuide", REPORT_INFO, pages,
+                          width=CANVAS_W, definitions_page=definitions_name)
+    guide = rh.guide_page(mp, THEME, help_masthead, "pgGuide", REPORT_INFO, pages, measures,
+                          width=CANVAS_W, definitions_page=definitions_name)
+    return [about, guide]
 
 
 # ---------------------------------------------------------------- write
@@ -637,12 +781,17 @@ def main():
     plan, plan_visuals, plan_bookmarks = plan_page.build()
     # Page 03 is the model's own data dictionary, from etl/milestone_dictionary.py.
     definitions, definitions_visuals = milestone_dictionary.build_page(DICTIONARY)
+    # About and How to use come first, and the report opens on About.
+    builds = help_pages(visuals, definitions["name"]) + [
+        (page, visuals), (plan, plan_visuals), (definitions, definitions_visuals)]
     write_json(os.path.join(DEFN, "pages", "pages.json"), {
         "$schema": V_PAGES,
-        "pageOrder": [page["name"], plan["name"], definitions["name"]],
-        "activePageName": page["name"],
+        "pageOrder": [pg["name"] for pg, _ in builds],
+        "activePageName": builds[0][0]["name"],
     })
-    for pg, vs in ((page, visuals), (plan, plan_visuals), (definitions, definitions_visuals)):
+    for pg, vs in builds:
+        names = [v["name"] for v in vs]
+        assert len(names) == len(set(names)), f"duplicate visual names on {pg['displayName']}"
         write_json(os.path.join(DEFN, "pages", pg["name"], "page.json"), pg)
         for v in vs:
             write_json(os.path.join(DEFN, "pages", pg["name"], "visuals", v["name"], "visual.json"), v)
@@ -656,7 +805,7 @@ def main():
         "items": [{"name": bm["name"]} for bm in plan_bookmarks],
     })
 
-    print(f"Wrote 3 pages, {len(visuals) + len(plan_visuals) + len(definitions_visuals)} visuals, "
+    print(f"Wrote {len(builds)} pages, {sum(len(vs) for _, vs in builds)} visuals, "
           f"{len(plan_bookmarks)} bookmarks to {REPORT}")
 
 
