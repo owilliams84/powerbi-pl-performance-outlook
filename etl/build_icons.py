@@ -1,7 +1,7 @@
 """
 Draw the five KPI icons as SVG files in etl/assets/.
 
-Outline icons in the house palette: navy line work, gold for the one part of each icon that
+Outline icons in the house palette: black line work, orange for the one part of each icon that
 carries the meaning (the arrow, the arc, the bullseye). Drawn on a 48-unit grid with a 2.6 stroke
 so they hold up at the 30px the KPI strip shows them at.
 
@@ -13,8 +13,8 @@ import os
 HERE = os.path.dirname(os.path.abspath(__file__))
 ASSETS = os.path.join(HERE, "assets")
 
-NAVY = "#111F38"
-GOLD = "#C9A227"
+INK_FILL = "#000000"
+ACCENT = "#FF6A00"
 
 # A dollar sign centred on (0, 0), about 11 units tall; placed with a translate.
 DOLLAR = ('<path d="M3.4 -2.6c-.6-1.2-1.8-1.9-3.4-1.9-2 0-3.4 1-3.4 2.4 0 3.3 6.8 1.5 6.8 4.9'
@@ -56,7 +56,7 @@ ICONS = {
     "kpi-budget.svg": (
         '<circle cx="21" cy="27" r="17"/><circle cx="21" cy="27" r="10"/>'
         '<path d="M21 27L40 8"/><path d="M35 5.5v7.5h7.5"/>',
-        '<circle cx="21" cy="27" r="3.2" fill="#C9A227"/>',
+        '<circle cx="21" cy="27" r="3.2" fill="#FF6A00"/>',
     ),
     # Net income: what is left to keep - stacked coins.
     "kpi-net-income.svg": (
@@ -69,16 +69,16 @@ ICONS = {
 }
 
 
-def svg(navy, gold):
+def svg(ink, accent):
     return ('<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" fill="none" '
             'stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">'
-            f'<g stroke="{NAVY}">{navy}</g><g stroke="{GOLD}">{gold}</g></svg>\n')
+            f'<g stroke="{INK_FILL}">{ink}</g><g stroke="{ACCENT}">{accent}</g></svg>\n')
 
 
 def main():
-    for name, (navy, gold) in ICONS.items():
+    for name, (ink, accent) in ICONS.items():
         with open(os.path.join(ASSETS, name), "w", encoding="utf-8", newline="\n") as f:
-            f.write(svg(navy, gold))
+            f.write(svg(ink, accent))
     print(f"Wrote {len(ICONS)} icons to {ASSETS}")
 
 

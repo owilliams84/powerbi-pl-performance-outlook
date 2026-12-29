@@ -22,7 +22,7 @@
                     "value": " ",
                     "textStyle": {
                       "fontSize": "6px",
-                      "color": "#0A0917"
+                      "color": "#000000"
                     }
                   }
                 ],
@@ -122,7 +122,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0A0917'"
+                      "Value": "'#000000'"
                     }
                   }
                 }

@@ -28,7 +28,7 @@ import milestone_dictionary
 from dictionary_config import DICTIONARY
 
 from milestone_pbir import (
-    BAD, GOOD, INK, NAVY, RULE, add_table_refs, card, disconnected_table_tmdl, diverging_bar,
+    BAD, GOOD, INK, INK_FILL, RULE, add_table_refs, card, disconnected_table_tmdl, diverging_bar,
     empty_card, indent, measure, measure_table_tmdl, money as _money, pct, pp, rank_measure,
     ring, ring_label, svg_uri, tagger, tone, write_lines,
 )
@@ -268,7 +268,7 @@ VAR Svg =
     f'{pct("P")} & " on " & C & " (" & {money("B")} & ")"',
     ('"Gross margin " & FORMAT(GM, "0.0%")', pp("GM", "GMC"), tone("GM - GMC")),
     ('"Net income " & ' + money("NI"), pct("NIP"), tone("NIV")),
-    ring(286, 42, 26, "MIN(Ratio, 1)", NAVY, "Ratio - 1")
+    ring(286, 42, 26, "MIN(Ratio, 1)", INK_FILL, "Ratio - 1")
     + f' & "<text x=\'286\' y=\'47\' font-size=\'13\' font-weight=\'700\' text-anchor=\'middle\' fill=\'{INK}\'>" & FORMAT(Ratio, "0%") & "</text>"',
     icon="coin",
 ))}
@@ -295,7 +295,7 @@ VAR Svg =
     f'{pct("P")} & " on " & C & " (" & {money("B")} & ")"',
     ('"EBITDA margin " & FORMAT(EM, "0.0%")', pp("EM", "EMC"), tone("EM - EMC")),
     ('IF(V < 0, "Gap to close", "Headroom")', money("V", True), tone("V")),
-    ring(286, 42, 26, "MAX(MIN(Ratio, 1), 0)", NAVY, "Ratio - 1")
+    ring(286, 42, 26, "MAX(MIN(Ratio, 1), 0)", INK_FILL, "Ratio - 1")
     + f' & "<text x=\'286\' y=\'47\' font-size=\'13\' font-weight=\'700\' text-anchor=\'middle\' fill=\'{INK}\'>" & FORMAT(Ratio, "0%") & "</text>"',
     icon="bag",
 ))}

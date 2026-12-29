@@ -297,28 +297,28 @@ table Metrics
 	/// Font colour for the full-year variance to budget: green when favourable, red when adverse, grey when nil. Favourable means more income or less cost than budget.
 	measure '_Var BUD Colour' =
 			VAR Favourable = [Var BUD] * SELECTEDVALUE('P&L Line'[Display Sign], 1)
-			RETURN SWITCH(TRUE(), Favourable > 0, "#186A4B", Favourable < 0, "#B3261E", "#5B6470")
+			RETURN SWITCH(TRUE(), Favourable > 0, "#186A4B", Favourable < 0, "#B3261E", "#636366")
 		isHidden
 		lineageTag: 53a9e108-a421-42aa-82b7-ff0d4c8fb868
 
 	/// Font colour for the year-to-date variance to budget: green when favourable, red when adverse, grey when nil. Favourable means more income or less cost than budget.
 	measure '_Var YTD Colour' =
 			VAR Favourable = [Var YTD] * SELECTEDVALUE('P&L Line'[Display Sign], 1)
-			RETURN SWITCH(TRUE(), Favourable > 0, "#186A4B", Favourable < 0, "#B3261E", "#5B6470")
+			RETURN SWITCH(TRUE(), Favourable > 0, "#186A4B", Favourable < 0, "#B3261E", "#636366")
 		isHidden
 		lineageTag: 556f414b-6952-4069-a9a7-b8c8900d6bab
 
 	/// Font colour for the November and December variance to budget: green when favourable, red when adverse, grey when nil. Favourable means more income or less cost than budget.
 	measure '_Var to Go Colour' =
 			VAR Favourable = [Var to Go] * SELECTEDVALUE('P&L Line'[Display Sign], 1)
-			RETURN SWITCH(TRUE(), Favourable > 0, "#186A4B", Favourable < 0, "#B3261E", "#5B6470")
+			RETURN SWITCH(TRUE(), Favourable > 0, "#186A4B", Favourable < 0, "#B3261E", "#636366")
 		isHidden
 		lineageTag: a07e5035-63ec-40ad-ad8b-5015fa4cf63b
 
 	/// Font colour for the year-on-year change: green when favourable, red when adverse, grey when nil. Favourable means more income or less cost than the prior year.
 	measure '_YoY Colour' =
 			VAR Favourable = ([AC YTD] - [PY YTD]) * SELECTEDVALUE('P&L Line'[Display Sign], 1)
-			RETURN SWITCH(TRUE(), Favourable > 0, "#186A4B", Favourable < 0, "#B3261E", "#5B6470")
+			RETURN SWITCH(TRUE(), Favourable > 0, "#186A4B", Favourable < 0, "#B3261E", "#636366")
 		isHidden
 		lineageTag: f9202970-bf09-45cd-bb95-208dca458d51
 
@@ -327,9 +327,9 @@ table Metrics
 	measure '_Row Colour' =
 			SWITCH(
 			    SELECTEDVALUE('P&L Line'[Row Type]),
-			    "Subtotal", "#0B2B4A",
-			    "Margin", "#8A94A0",
-			    "#3C4855"
+			    "Subtotal", "#000000",
+			    "Margin", "#8E8E93",
+			    "#3A3A3C"
 			)
 		isHidden
 		lineageTag: d4a3bf47-322e-42f6-8e1a-87e3fe770bb9

@@ -45,19 +45,20 @@ KPI_ICONS = {
 
 # ---------------------------------------------------------------- palette
 # milestonebi.com's own tokens, so this reads as the same studio's work as the other three
-# reports: near-black indigo for text and the brand band, gold for the accent, and the site's
+# reports: black for text and the brand band, orange for the accent, and the site's
 # greys for everything that should recede.
-PAPER = "#F4F6FA"      # page ground
+PAPER = "#F5F5F7"      # page ground
 SURFACE = "#FFFFFF"    # visual backgrounds
-RULE = "#E3E7EF"       # hairlines and borders
-INK = "#0A0917"        # headline text, and the brand band
-BODY = "#4A5768"       # body text
-MUTED = "#667284"      # secondary text, axis labels
-NAVY = "#111F38"       # the logo's navy
-GOLD = "#C9A227"       # the accent, on both grounds
-ACTUAL = "#111F38"     # actual series
-BUDGET = "#BCC1D2"     # budget series - deliberately recessive
-FORECAST = "#C9A227"   # forecast series
+RULE = "#E5E5EA"       # hairlines and borders
+INK = "#000000"        # headline text, and the brand band
+BODY = "#3A3A3C"       # body text
+MUTED = "#636366"      # secondary text, axis labels
+INK_FILL = "#000000"       # the main fill
+ACCENT = "#FF6A00"       # the accent, on both grounds
+ACTUAL = "#000000"     # actual series
+BUDGET = "#C7C7CC"     # budget series - deliberately recessive
+FORECAST = "#FF6A00"   # forecast series
+WORDMARK = "#999AA1"   # the "BI" in the wordmark; the logo's dot is the only gold left
 GOOD = "#1E7A4C"
 BAD = "#B3261E"
 
@@ -441,23 +442,23 @@ def brand_header(names, zs, title, ref):
     """Band, mark, wordmark, page ref and title: page 01's header, shared with About and
     How to use. names and zs are (band, mark, wordmark, ref, title)."""
     band, mark, wordmark, ref_name, title_name = names
-    # Brand band. A textbox with a navy background rather than a shape - one fewer visual type
+    # Brand band. A textbox with a black background rather than a shape - one fewer visual type
     # to get right - with the registered mark and the wordmark sitting on top of it.
     return [
         textbox(band, 0, 0, CANVAS_W, 60, zs[0], [{
             "value": " ", "textStyle": {"fontSize": "6px", "color": INK},
         }], background=INK),
-        image(mark, 24, 12, 44, 38, zs[1], MARK_FILE),
-        textbox(wordmark, 76, 15, 260, 32, zs[2], [
+        image(mark, 24, 15, 60, 30, zs[1], MARK_FILE),
+        textbox(wordmark, 84, 15, 260, 32, zs[2], [
             {"value": "Milestone ", "textStyle": {"fontFamily": "Segoe UI", "fontSize": "15px",
                                                   "fontWeight": "bold", "color": SURFACE}},
             {"value": "BI", "textStyle": {"fontFamily": "Segoe UI", "fontSize": "15px",
-                                          "fontWeight": "bold", "color": GOLD}},
+                                          "fontWeight": "bold", "color": WORDMARK}},
         ]),
         textbox(ref_name, 1016, 22, 400, 22, zs[3], [{
             "value": ref,
             "textStyle": {"fontFamily": "Consolas", "fontSize": "8px", "fontWeight": "bold",
-                          "color": GOLD, "letterSpacing": "2px"},
+                          "color": ACCENT, "letterSpacing": "2px"},
         }], align="right"),
         textbox(title_name, 24, 68, 700, 36, zs[4], [{
             "value": title,
@@ -536,7 +537,7 @@ def build_page():
 def build_theme():
     return {
         "name": THEME_FILE,          # must match the file name exactly, extension included
-        "dataColors": [ACTUAL, BUDGET, FORECAST, GOOD, BAD, "#4A6E8A", "#A8894F", MUTED],
+        "dataColors": [ACTUAL, BUDGET, FORECAST, GOOD, BAD, "#8E8E93", "#C2410C", MUTED],
         "background": PAPER,
         "foreground": BODY,
         "tableAccent": ACTUAL,
@@ -645,8 +646,8 @@ REPORT_INFO = rh.ReportInfo(
     ],
     colour_notes=[
         "Statement variances: green is favourable, red adverse, grey nil.",
-        "Statement rows: subtotals in dark navy, margin rows in grey.",
-        "Monthly chart: actual is the solid navy line, budget light grey, forecast dashed gold.",
+        "Statement rows: subtotals in black, margin rows in grey.",
+        "Monthly chart: actual is the solid black line, budget light grey, forecast dashed orange.",
         "Against Plan: green is ahead of the comparison and red behind; the comparison is the "
         "dashed grey line.",
         "Every variance also carries its sign, so colour is never the only cue.",
