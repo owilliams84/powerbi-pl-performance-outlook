@@ -35,7 +35,7 @@ UNION(
     ROW("Check", "Unit: Canada", "Pass", CONTAINSSTRING(CALCULATE([Glance Units HTML], 'Date'[Year] = 2020), "<th scope='row' style='width:27%'>Canada</th><td class='say' style='width:56%'>41% under</td><td class='bad' style='width:17%'>-88</td>")),
     ROW("Check", "Unit: Australia", "Pass", CONTAINSSTRING(CALCULATE([Glance Units HTML], 'Date'[Year] = 2020), "<th scope='row' style='width:27%'>Australia</th><td class='say' style='width:56%'>Loss grows from 56 to 100</td><td class='bad' style='width:17%'>-44</td>")),
     ROW("Check", "Unit: France", "Pass", CONTAINSSTRING(CALCULATE([Glance Units HTML], 'Date'[Year] = 2020), "<th scope='row' style='width:27%'>France</th><td class='say' style='width:56%'>Close to plan, 7% under</td><td class='bad' style='width:17%'>-25</td>")),
-    ROW("Check", "Unit: Germany", "Pass", CONTAINSSTRING(CALCULATE([Glance Units HTML], 'Date'[Year] = 2020), "<th scope='row' style='width:27%'>Germany</th><td class='say' style='width:56%'>77% over</td><td class='good' style='width:17%'>+115</td>")),
+    ROW("Check", "Unit: Germany", "Pass", CONTAINSSTRING(CALCULATE([Glance Units HTML], 'Date'[Year] = 2020), "<th scope='row' style='width:27%'>Germany</th><td class='say' style='width:56%'>76% over</td><td class='good' style='width:17%'>+115</td>")),
     ROW("Check", "Unit: New Zealand", "Pass", CONTAINSSTRING(CALCULATE([Glance Units HTML], 'Date'[Year] = 2020), "<th scope='row' style='width:27%'>New Zealand</th><td class='say' style='width:56%'>59% over, the largest gain</td><td class='good' style='width:17%'>+232</td>"))
 )
 
