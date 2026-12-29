@@ -105,7 +105,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E3E7EF'"
+                      "Value": "'#E5E5EA'"
                     }
                   }
                 }
@@ -146,7 +146,7 @@
                     "value": "01  ",
                     "textStyle": {
                       "fontSize": "9.0pt",
-                      "color": "#0A0917",
+                      "color": "#000000",
                       "fontWeight": "bold"
                     }
                   },
@@ -154,7 +154,7 @@
                     "value": "P&L STATEMENT",
                     "textStyle": {
                       "fontSize": "9.0pt",
-                      "color": "#667284",
+                      "color": "#636366",
                       "fontWeight": "bold"
                     }
                   }
@@ -177,7 +177,7 @@
                     "value": "Where does the year stand, and where will it land?",
                     "textStyle": {
                       "fontSize": "13.0pt",
-                      "color": "#0A0917",
+                      "color": "#000000",
                       "fontWeight": "bold"
                     }
                   }
@@ -200,7 +200,7 @@
                     "value": "For: ",
                     "textStyle": {
                       "fontSize": "9.5pt",
-                      "color": "#667284",
+                      "color": "#636366",
                       "fontWeight": "bold"
                     }
                   },
@@ -208,7 +208,7 @@
                     "value": "Finance and FP&A teams reviewing the year against budget.",
                     "textStyle": {
                       "fontSize": "9.5pt",
-                      "color": "#667284"
+                      "color": "#636366"
                     }
                   }
                 ]
@@ -230,7 +230,7 @@
                     "value": "On this page",
                     "textStyle": {
                       "fontSize": "9.5pt",
-                      "color": "#0A0917",
+                      "color": "#000000",
                       "fontWeight": "bold"
                     }
                   }
@@ -242,7 +242,7 @@
                     "value": "•  ",
                     "textStyle": {
                       "fontSize": "9.5pt",
-                      "color": "#0A0917",
+                      "color": "#000000",
                       "fontWeight": "bold"
                     }
                   },
@@ -250,7 +250,7 @@
                     "value": "View switcher: YTD Performance, Full-Year Landing, Forecast Revision",
                     "textStyle": {
                       "fontSize": "9.5pt",
-                      "color": "#0A0917"
+                      "color": "#000000"
                     }
                   }
                 ]
@@ -261,7 +261,7 @@
                     "value": "•  ",
                     "textStyle": {
                       "fontSize": "9.5pt",
-                      "color": "#0A0917",
+                      "color": "#000000",
                       "fontWeight": "bold"
                     }
                   },
@@ -269,7 +269,7 @@
                     "value": "KPI strip: the full-year forecast and EBITDA against budget",
                     "textStyle": {
                       "fontSize": "9.5pt",
-                      "color": "#0A0917"
+                      "color": "#000000"
                     }
                   }
                 ]
@@ -280,7 +280,7 @@
                     "value": "•  ",
                     "textStyle": {
                       "fontSize": "9.5pt",
-                      "color": "#0A0917",
+                      "color": "#000000",
                       "fontWeight": "bold"
                     }
                   },
@@ -288,7 +288,7 @@
                     "value": "The statement: 21 P&L lines, Revenue to Net Income",
                     "textStyle": {
                       "fontSize": "9.5pt",
-                      "color": "#0A0917"
+                      "color": "#000000"
                     }
                   }
                 ]
@@ -299,7 +299,7 @@
                     "value": "•  ",
                     "textStyle": {
                       "fontSize": "9.5pt",
-                      "color": "#0A0917",
+                      "color": "#000000",
                       "fontWeight": "bold"
                     }
                   },
@@ -307,7 +307,7 @@
                     "value": "Revenue by month: actual vs budget vs forecast",
                     "textStyle": {
                       "fontSize": "9.5pt",
-                      "color": "#0A0917"
+                      "color": "#000000"
                     }
                   }
                 ]
@@ -318,7 +318,7 @@
                     "value": "•  ",
                     "textStyle": {
                       "fontSize": "9.5pt",
-                      "color": "#0A0917",
+                      "color": "#000000",
                       "fontWeight": "bold"
                     }
                   },
@@ -326,7 +326,7 @@
                     "value": "EBITDA variance to budget by business unit ($000)",
                     "textStyle": {
                       "fontSize": "9.5pt",
-                      "color": "#0A0917"
+                      "color": "#000000"
                     }
                   }
                 ]
@@ -337,7 +337,7 @@
                     "value": "•  ",
                     "textStyle": {
                       "fontSize": "9.5pt",
-                      "color": "#0A0917",
+                      "color": "#000000",
                       "fontWeight": "bold"
                     }
                   },
@@ -345,7 +345,7 @@
                     "value": "Fiscal year, Region and Business unit slicers",
                     "textStyle": {
                       "fontSize": "9.5pt",
-                      "color": "#0A0917"
+                      "color": "#000000"
                     }
                   }
                 ]

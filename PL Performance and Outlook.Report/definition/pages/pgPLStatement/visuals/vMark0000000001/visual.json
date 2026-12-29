@@ -3,10 +3,10 @@
   "name": "vMark0000000001",
   "position": {
     "x": 24,
-    "y": 12,
+    "y": 15,
     "z": 3000,
-    "width": 44,
-    "height": 38,
+    "width": 60,
+    "height": 30,
     "tabOrder": 3000
   },
   "visual": {

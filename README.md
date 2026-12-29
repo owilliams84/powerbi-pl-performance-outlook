@@ -173,7 +173,7 @@ PL Performance and Outlook.pbip
 
 ## House style
 
-The report carries the Milestone BI palette - near-black indigo `#0A0917`, gold `#C9A227`, and the
+The report carries the Milestone BI palette - black `#000000`, orange `#FF6A00`, and the
 site's greys - with the brand mark in a band across the top of the page, so it reads as the same
 studio's work as the other reports. The mark is a registered image: the SVG lives in
 `StaticResources/RegisteredResources/`, is listed in `report.json` under `resourcePackages` with

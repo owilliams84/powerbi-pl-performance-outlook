@@ -105,7 +105,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E3E7EF'"
+                      "Value": "'#E5E5EA'"
                     }
                   }
                 }
@@ -146,7 +146,7 @@
                     "value": "The data",
                     "textStyle": {
                       "fontSize": "11.0pt",
-                      "color": "#0A0917",
+                      "color": "#000000",
                       "fontWeight": "bold"
                     }
                   }
@@ -169,7 +169,7 @@
                     "value": "•  ",
                     "textStyle": {
                       "fontSize": "10.5pt",
-                      "color": "#0A0917",
+                      "color": "#000000",
                       "fontWeight": "bold"
                     }
                   },
@@ -177,7 +177,7 @@
                     "value": "Source: the General Ledger (Financial data set) on Kaggle, a real double-entry ledger of 27,909 lines. It is not in the repository.",
                     "textStyle": {
                       "fontSize": "10.5pt",
-                      "color": "#0A0917"
+                      "color": "#000000"
                     }
                   }
                 ]
@@ -188,7 +188,7 @@
                     "value": "•  ",
                     "textStyle": {
                       "fontSize": "10.5pt",
-                      "color": "#0A0917",
+                      "color": "#000000",
                       "fontWeight": "bold"
                     }
                   },
@@ -196,7 +196,7 @@
                     "value": "Actuals are the ledger untouched, Jan 2018 to Dec 2020: 26 P&L accounts across 7 business units (territories) in 3 regions.",
                     "textStyle": {
                       "fontSize": "10.5pt",
-                      "color": "#0A0917"
+                      "color": "#000000"
                     }
                   }
                 ]
@@ -207,7 +207,7 @@
                     "value": "•  ",
                     "textStyle": {
                       "fontSize": "10.5pt",
-                      "color": "#0A0917",
+                      "color": "#000000",
                       "fontWeight": "bold"
                     }
                   },
@@ -215,7 +215,7 @@
                     "value": "Budget and forecast are generated from the actuals by stated, repeatable rules. There is no budget or forecast for 2018.",
                     "textStyle": {
                       "fontSize": "10.5pt",
-                      "color": "#0A0917"
+                      "color": "#000000"
                     }
                   }
                 ]
@@ -226,7 +226,7 @@
                     "value": "•  ",
                     "textStyle": {
                       "fontSize": "10.5pt",
-                      "color": "#0A0917",
+                      "color": "#000000",
                       "fontWeight": "bold"
                     }
                   },
@@ -234,7 +234,7 @@
                     "value": "The report is written as at the October close: year to date is Jan to Oct, and the forecast covers Nov and Dec.",
                     "textStyle": {
                       "fontSize": "10.5pt",
-                      "color": "#0A0917"
+                      "color": "#000000"
                     }
                   }
                 ]
@@ -245,7 +245,7 @@
                     "value": "•  ",
                     "textStyle": {
                       "fontSize": "10.5pt",
-                      "color": "#0A0917",
+                      "color": "#000000",
                       "fontWeight": "bold"
                     }
                   },
@@ -253,7 +253,7 @@
                     "value": "Figures are in $000. Costs print positive on the statement; a margin row's variance is in percentage points.",
                     "textStyle": {
                       "fontSize": "10.5pt",
-                      "color": "#0A0917"
+                      "color": "#000000"
                     }
                   }
                 ]
@@ -264,7 +264,7 @@
                     "value": "•  ",
                     "textStyle": {
                       "fontSize": "10.5pt",
-                      "color": "#0A0917",
+                      "color": "#000000",
                       "fontWeight": "bold"
                     }
                   },
@@ -272,7 +272,7 @@
                     "value": "Favourable means more income or less cost than the comparison, on both pages.",
                     "textStyle": {
                       "fontSize": "10.5pt",
-                      "color": "#0A0917"
+                      "color": "#000000"
                     }
                   }
                 ]
