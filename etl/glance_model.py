@@ -133,7 +133,7 @@ VAR _rows =
         _effects,
         VAR _sort = 'P&L Line'[PL Sort]
         VAR _eff = [@Eff]
-        VAR _label = SUBSTITUTE(TRIM('P&L Line'[PL Line]), "&", "and")
+        VAR _label = SUBSTITUTE(SUBSTITUTE('P&L Line'[PL Line], UNICHAR(160), ""), "&", "and")
         VAR _name = IF(LEFT(_label, 4) = "EBIT", _label, LEFT(_label, 1) & LOWER(MID(_label, 2, 80)))
         VAR _cls = SWITCH(TRUE(), _sort = 110, "k", 'P&L Line'[Row Type] = "Subtotal", "s", 'P&L Line'[Level] = 2, "d", "x")
         VAR _bar =
