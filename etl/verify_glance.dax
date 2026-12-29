@@ -1,0 +1,53 @@
+// Page 03, At a Glance: run in Power BI Desktop's DAX query view, after a refresh.
+//
+// Result 1: 31 checks of the page's text for 2020, all business units, against the figures already
+// published for this report. Every row should say True.
+// Result 2: the headline and the footnote for every business unit in 2019 and 2020, to read through.
+
+EVALUATE
+UNION(
+    ROW("Check", "Headline", "Pass", CONTAINSSTRING(CALCULATE([Glance Headline HTML], 'Date'[Year] = 2020), "<h1>EBITDA is heading for $1,998k, $530k short of budget</h1><p class='sub'>Higher operating costs explain $329k of the gap. Lower gross profit explains the other $201k.</p>")),
+    ROW("Check", "Statement: Revenue", "Pass", CONTAINSSTRING(CALCULATE([Glance Statement HTML], 'Date'[Year] = 2020), "<th scope='row'>Revenue</th><td>7,709</td><td>7,520</td>")),
+    ROW("Check", "Statement: External revenue", "Pass", CONTAINSSTRING(CALCULATE([Glance Statement HTML], 'Date'[Year] = 2020), "<th scope='row'>External revenue</th><td>7,892</td><td>7,698</td>")),
+    ROW("Check", "Statement: Sales returns", "Pass", CONTAINSSTRING(CALCULATE([Glance Statement HTML], 'Date'[Year] = 2020), "<th scope='row'>Sales returns</th><td>183</td><td>178</td>")),
+    ROW("Check", "Statement: Cost of sales", "Pass", CONTAINSSTRING(CALCULATE([Glance Statement HTML], 'Date'[Year] = 2020), "<th scope='row'>Cost of sales</th><td>2,367</td><td>2,379</td>")),
+    ROW("Check", "Statement: Gross profit", "Pass", CONTAINSSTRING(CALCULATE([Glance Statement HTML], 'Date'[Year] = 2020), "<th scope='row'>Gross profit</th><td>5,343</td><td>5,141</td>")),
+    ROW("Check", "Statement: Operating expenses", "Pass", CONTAINSSTRING(CALCULATE([Glance Statement HTML], 'Date'[Year] = 2020), "<th scope='row'>Operating expenses</th><td>2,815</td><td>3,143</td>")),
+    ROW("Check", "Statement: Indirect labour", "Pass", CONTAINSSTRING(CALCULATE([Glance Statement HTML], 'Date'[Year] = 2020), "<th scope='row'>Indirect labour</th><td>467</td><td>515</td>")),
+    ROW("Check", "Statement: Marketing", "Pass", CONTAINSSTRING(CALCULATE([Glance Statement HTML], 'Date'[Year] = 2020), "<th scope='row'>Marketing</th><td>890</td><td>1,013</td>")),
+    ROW("Check", "Statement: General and administration", "Pass", CONTAINSSTRING(CALCULATE([Glance Statement HTML], 'Date'[Year] = 2020), "<th scope='row'>General and administration</th><td>1,457</td><td>1,615</td>")),
+    ROW("Check", "Statement: EBITDA", "Pass", CONTAINSSTRING(CALCULATE([Glance Statement HTML], 'Date'[Year] = 2020), "<th scope='row'>EBITDA</th><td>2,528</td><td>1,998</td>")),
+    ROW("Check", "Statement: Depreciation and amortisation", "Pass", CONTAINSSTRING(CALCULATE([Glance Statement HTML], 'Date'[Year] = 2020), "<th scope='row'>Depreciation and amortisation</th><td>698</td><td>716</td>")),
+    ROW("Check", "Statement: EBIT", "Pass", CONTAINSSTRING(CALCULATE([Glance Statement HTML], 'Date'[Year] = 2020), "<th scope='row'>EBIT</th><td>1,830</td><td>1,282</td>")),
+    ROW("Check", "Statement: Net financial result", "Pass", CONTAINSSTRING(CALCULATE([Glance Statement HTML], 'Date'[Year] = 2020), "<th scope='row'>Net financial result</th><td>29</td><td>22</td>")),
+    ROW("Check", "Statement: Earnings before taxes", "Pass", CONTAINSSTRING(CALCULATE([Glance Statement HTML], 'Date'[Year] = 2020), "<th scope='row'>Earnings before taxes</th><td>1,859</td><td>1,304</td>")),
+    ROW("Check", "Statement: Taxes", "Pass", CONTAINSSTRING(CALCULATE([Glance Statement HTML], 'Date'[Year] = 2020), "<th scope='row'>Taxes</th><td>251</td><td>217</td>")),
+    ROW("Check", "Statement: Net income", "Pass", CONTAINSSTRING(CALCULATE([Glance Statement HTML], 'Date'[Year] = 2020), "<th scope='row'>Net income</th><td>1,609</td><td>1,088</td>")),
+    ROW("Check", "Change and margin: Gross profit", "Pass", CONTAINSSTRING(CALCULATE([Glance Statement HTML], 'Date'[Year] = 2020), "<td>-3.8%</td><td>68.4%</td>")),
+    ROW("Check", "Change and margin: EBITDA", "Pass", CONTAINSSTRING(CALCULATE([Glance Statement HTML], 'Date'[Year] = 2020), "<td>-21.0%</td><td>26.6%</td>")),
+    ROW("Check", "Change and margin: EBIT", "Pass", CONTAINSSTRING(CALCULATE([Glance Statement HTML], 'Date'[Year] = 2020), "<td>-29.9%</td><td>17.1%</td>")),
+    ROW("Check", "Change and margin: Earnings before taxes", "Pass", CONTAINSSTRING(CALCULATE([Glance Statement HTML], 'Date'[Year] = 2020), "<td>-29.8%</td><td>17.3%</td>")),
+    ROW("Check", "Change and margin: Net income", "Pass", CONTAINSSTRING(CALCULATE([Glance Statement HTML], 'Date'[Year] = 2020), "<td>-32.4%</td><td>14.5%</td>")),
+    ROW("Check", "Gap heading", "Pass", CONTAINSSTRING(CALCULATE([Glance Drivers HTML], 'Date'[Year] = 2020), "<h2>Administration and marketing drive over half</h2><p class='note'>The $530k gap: extra cost in black, lost revenue in orange</p>")),
+    ROW("Check", "Units heading", "Pass", CONTAINSSTRING(CALCULATE([Glance Units HTML], 'Date'[Year] = 2020), "<h2>Five of seven units miss budget</h2>")),
+    ROW("Check", "Unit: USA", "Pass", CONTAINSSTRING(CALCULATE([Glance Units HTML], 'Date'[Year] = 2020), "<th scope='row' style='width:27%'>USA</th><td class='say' style='width:56%'>36% under, the largest miss</td><td class='bad' style='width:17%'>-374</td>")),
+    ROW("Check", "Unit: UK", "Pass", CONTAINSSTRING(CALCULATE([Glance Units HTML], 'Date'[Year] = 2020), "<th scope='row' style='width:27%'>UK</th><td class='say' style='width:56%'>82% under, landing at just 75</td><td class='bad' style='width:17%'>-347</td>")),
+    ROW("Check", "Unit: Canada", "Pass", CONTAINSSTRING(CALCULATE([Glance Units HTML], 'Date'[Year] = 2020), "<th scope='row' style='width:27%'>Canada</th><td class='say' style='width:56%'>41% under</td><td class='bad' style='width:17%'>-88</td>")),
+    ROW("Check", "Unit: Australia", "Pass", CONTAINSSTRING(CALCULATE([Glance Units HTML], 'Date'[Year] = 2020), "<th scope='row' style='width:27%'>Australia</th><td class='say' style='width:56%'>Loss grows from 56 to 100</td><td class='bad' style='width:17%'>-44</td>")),
+    ROW("Check", "Unit: France", "Pass", CONTAINSSTRING(CALCULATE([Glance Units HTML], 'Date'[Year] = 2020), "<th scope='row' style='width:27%'>France</th><td class='say' style='width:56%'>Close to plan, 7% under</td><td class='bad' style='width:17%'>-25</td>")),
+    ROW("Check", "Unit: Germany", "Pass", CONTAINSSTRING(CALCULATE([Glance Units HTML], 'Date'[Year] = 2020), "<th scope='row' style='width:27%'>Germany</th><td class='say' style='width:56%'>77% over</td><td class='good' style='width:17%'>+115</td>")),
+    ROW("Check", "Unit: New Zealand", "Pass", CONTAINSSTRING(CALCULATE([Glance Units HTML], 'Date'[Year] = 2020), "<th scope='row' style='width:27%'>New Zealand</th><td class='say' style='width:56%'>59% over, the largest gain</td><td class='good' style='width:17%'>+232</td>"))
+)
+
+EVALUATE
+ADDCOLUMNS(
+    CROSSJOIN(
+        FILTER(VALUES('Date'[Year]), 'Date'[Year] >= 2019),
+        VALUES('Business Unit'[Business Unit])
+    ),
+    "Headline", [Glance Headline HTML],
+    "Drivers", [Glance Drivers HTML],
+    "Unit line", [Glance Units HTML],
+    "Footnote", [Glance Footnote]
+)
+ORDER BY 'Date'[Year], 'Business Unit'[Business Unit]

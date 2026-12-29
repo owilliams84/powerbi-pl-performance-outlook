@@ -138,20 +138,41 @@ and with a panel slicer pinned.
 The page shows year-to-date totals for each of the 26 accounts across all business units. As with
 the statement, that is an aggregate of the ledger; no posting-level data is in this repository.
 
+## Page 03: at a glance
+
+The statement answers *where are we* with every column. Page 03 answers it in plain English: a
+headline, the statement with a bar for each line's effect on profit, what makes up the gap, and one
+line for each business unit. For 2020 it reads "EBITDA is heading for $1,998k, $530k short of budget".
+
+- **Drawn by [HTML Content Secure](https://html-content.com/)**, a free AppSource visual certified by
+  Microsoft. It allows no scripts and loads nothing from outside. Desktop downloads it when the
+  report opens, so the first open needs an internet connection.
+- **Four measures return HTML; the styling is not in them.** It sits in the visual's Stylesheet
+  setting, which keeps the longest measure near 3,300 characters.
+- **One set of templates.** `etl/glance_templates.py` feeds both the DAX and
+  `etl/glance_preview.py`, which draws the page without Power BI and checks it against the visual's
+  published rules.
+- **The numbers are page 01's.** Every figure comes from the statement's own measures, and effect on
+  profit is the same `variance × display sign` rule.
+- **What it gives up.** An HTML table does not sort or export like a matrix, and clicking a row does
+  not filter the page. Page 01 keeps all of that, which is why this page sits beside it.
+
+Check it in Desktop's DAX query view with `etl/verify_glance.dax`.
+
 ## About and How to use
 
 The report opens on two pages in front of the statement: **About** (what each page answers, the
 data, and a coverage line from the hidden `About Data Coverage` measure) and **How to use**
 (getting around, filtering, each page's interactions and what the colours mean). Both are built
 by `etl/report_help.py`; the text about this report is in `etl/build_report.py`. The page order
-is About, How to use, P&L Statement, Against Plan, Definitions.
+is About, How to use, P&L Statement, Against Plan, At a Glance, Definitions.
 
 ## Layout
 
 ```
 PL Performance and Outlook.pbip
-├── PL Performance and Outlook.SemanticModel/   TMDL: 13 tables, 121 measures, 5 relationships
-├── PL Performance and Outlook.Report/          PBIR: 5 pages, 84 visuals, 2 bookmarks, theme, mark
+├── PL Performance and Outlook.SemanticModel/   TMDL: 18 tables, 141 measures, 6 relationships
+├── PL Performance and Outlook.Report/          PBIR: 6 pages, 98 visuals, 2 bookmarks, theme, mark
 ├── data/                                       not committed - see "Where the data comes from"
 ├── design/                                     the HTML mockup page 02 was built from
 ├── web/pl-performance-outlook.json             the aggregate summary the website page reads
@@ -161,6 +182,11 @@ PL Performance and Outlook.pbip
     ├── build_report.py                         generates every PBIR visual, the theme and the band
     ├── plan_model.py                           generates page 02's measure table and toggle tables
     ├── plan_page.py                            page 02's visuals and filter-panel bookmarks
+    ├── glance_model.py                        generates page 03's measures
+    ├── glance_page.py                         page 03's visuals
+    ├── glance_templates.py                    page 03's HTML and stylesheet, shared by the model and the preview
+    ├── glance_preview.py                      draws page 03 without Power BI and checks its HTML
+    ├── verify_glance.dax                      page 03's text, checked in DAX query view
     ├── report_help.py                          the About and How to use pages (vendored library)
     ├── milestone_pbir.py                       shared report/DAX/TMDL helpers (vendored library)
     ├── comparison_expected.py                  page 02's figures from the CSVs, in pandas
@@ -252,10 +278,10 @@ metadata with `INFO.VIEW.MEASURES()` at refresh, so the page lists every measure
 description stored on it, its formula line by line, the measures it is built from and everything
 that calls it. Pick a measure and it says what else moves if that measure changes.
 
-- 131 measures, all with a written description (83 had none before this page). The
+- 141 measures, all with a written description (83 had none before this page). The
   build fails on a measure without one.
-- 254 calls from one measure to another, found in DAX by searching each formula for the other
-  names. The same parse written independently in Python finds the same 254.
+- 276 calls from one measure to another, found in DAX by searching each formula for the other
+  names. The same parse written independently in Python finds the same 276.
 - The formula is split into one row per line (`PATHITEM` over the line breaks) because a formula
   in a single cell cannot scroll.
 
@@ -267,11 +293,12 @@ Download [the dataset](https://www.kaggle.com/datasets/irfansharif/generalledger
 `Data file for students.xlsx` in `data/source/`, then:
 
 ```bash
-python etl/build_star_schema.py && python etl/plan_model.py && python etl/build_report.py
+python etl/build_star_schema.py && python etl/glance_model.py && python etl/plan_model.py && python etl/build_report.py
 ```
 
-The first script turns the ledger into the CSV star schema the model reads; the second writes page
-02's four tables into the otherwise hand-written TMDL; the third regenerates every PBIR visual.
+The first script turns the ledger into the CSV star schema the model reads; the second and
+third write the tables behind pages 03 and 02 into the otherwise hand-written TMDL; the fourth
+regenerates every PBIR visual.
 Needs Python with `openpyxl`. **Close Power BI Desktop before running them** - `powerbi-desktop
 reload` writes Desktop's in-memory copy back over the generated files, which silently undid a
 regenerated measure here.

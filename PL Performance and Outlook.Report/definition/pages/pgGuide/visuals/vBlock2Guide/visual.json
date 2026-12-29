@@ -6,7 +6,7 @@
     "y": 140,
     "z": 102,
     "width": 400,
-    "height": 524,
+    "height": 663,
     "tabOrder": 102
   },
   "visual": {
@@ -381,6 +381,86 @@
                   },
                   {
                     "value": "The titles and the summary line rewrite with each choice.",
+                    "textStyle": {
+                      "fontSize": "10.0pt",
+                      "color": "#000000"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": " ",
+                    "textStyle": {
+                      "fontSize": "3pt",
+                      "color": "#FFFFFF"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "03  At a Glance",
+                    "textStyle": {
+                      "fontSize": "9.5pt",
+                      "color": "#000000",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "•  ",
+                    "textStyle": {
+                      "fontSize": "10.0pt",
+                      "color": "#000000",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Pick a year, a region or a business unit and every sentence, bar and heading rewrites.",
+                    "textStyle": {
+                      "fontSize": "10.0pt",
+                      "color": "#000000"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "•  ",
+                    "textStyle": {
+                      "fontSize": "10.0pt",
+                      "color": "#000000",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Bars to the left cost profit and bars to the right help it, on every line.",
+                    "textStyle": {
+                      "fontSize": "10.0pt",
+                      "color": "#000000"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "•  ",
+                    "textStyle": {
+                      "fontSize": "10.0pt",
+                      "color": "#000000",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "The panels do not filter each other when clicked; use the slicers.",
                     "textStyle": {
                       "fontSize": "10.0pt",
                       "color": "#000000"

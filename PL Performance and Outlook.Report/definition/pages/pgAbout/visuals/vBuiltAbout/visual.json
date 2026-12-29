@@ -166,7 +166,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Generated from Python in etl/: the star schema, the report pages, the theme and the page 02 and Definitions tables. Page 02 was mocked up in HTML first and its figures checked against pandas.",
+                    "value": "Generated from Python in etl/: the star schema, the report pages, the theme and the measure tables for pages 02 and 03. Both were mocked up in HTML first. Page 03 is drawn by HTML Content Secure, a certified AppSource visual.",
                     "textStyle": {
                       "fontSize": "10.5pt",
                       "color": "#000000"
