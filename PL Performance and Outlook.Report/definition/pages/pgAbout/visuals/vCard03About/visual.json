@@ -1,0 +1,340 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "vCard03About",
+  "position": {
+    "x": 966,
+    "y": 196,
+    "z": 102,
+    "width": 450,
+    "height": 330,
+    "tabOrder": 102
+  },
+  "visual": {
+    "visualType": "textbox",
+    "visualContainerObjects": {
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "12.0D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "10.0D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "16.0D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "16.0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0.0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E5E5EA'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "8L"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "03  ",
+                    "textStyle": {
+                      "fontSize": "9.0pt",
+                      "color": "#000000",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "AT A GLANCE",
+                    "textStyle": {
+                      "fontSize": "9.0pt",
+                      "color": "#636366",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": " ",
+                    "textStyle": {
+                      "fontSize": "4pt",
+                      "color": "#FFFFFF"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "What is the short version, in plain English?",
+                    "textStyle": {
+                      "fontSize": "13.0pt",
+                      "color": "#000000",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": " ",
+                    "textStyle": {
+                      "fontSize": "4pt",
+                      "color": "#FFFFFF"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "For: ",
+                    "textStyle": {
+                      "fontSize": "9.5pt",
+                      "color": "#636366",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Anyone who needs the answer without the detail.",
+                    "textStyle": {
+                      "fontSize": "9.5pt",
+                      "color": "#636366"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": " ",
+                    "textStyle": {
+                      "fontSize": "6pt",
+                      "color": "#FFFFFF"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "On this page",
+                    "textStyle": {
+                      "fontSize": "9.5pt",
+                      "color": "#000000",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "•  ",
+                    "textStyle": {
+                      "fontSize": "9.5pt",
+                      "color": "#000000",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "A headline with the EBITDA landing and the gap to budget",
+                    "textStyle": {
+                      "fontSize": "9.5pt",
+                      "color": "#000000"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "•  ",
+                    "textStyle": {
+                      "fontSize": "9.5pt",
+                      "color": "#000000",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "The statement, with a bar for each line's effect on profit",
+                    "textStyle": {
+                      "fontSize": "9.5pt",
+                      "color": "#000000"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "•  ",
+                    "textStyle": {
+                      "fontSize": "9.5pt",
+                      "color": "#000000",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "What makes up the gap, largest first",
+                    "textStyle": {
+                      "fontSize": "9.5pt",
+                      "color": "#000000"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "•  ",
+                    "textStyle": {
+                      "fontSize": "9.5pt",
+                      "color": "#000000",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "One line of plain English for each business unit",
+                    "textStyle": {
+                      "fontSize": "9.5pt",
+                      "color": "#000000"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "•  ",
+                    "textStyle": {
+                      "fontSize": "9.5pt",
+                      "color": "#000000",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Fiscal year, Region and Business unit slicers",
+                    "textStyle": {
+                      "fontSize": "9.5pt",
+                      "color": "#000000"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

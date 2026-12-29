@@ -14,6 +14,7 @@ import shutil
 import time
 from pathlib import Path
 
+import glance_page
 import milestone_dictionary
 import milestone_pbir as mp
 import plan_page
@@ -602,6 +603,11 @@ HOW_TO = {
         "Hover a variance column for the actual and the comparison.",
         "The titles and the summary line rewrite with each choice.",
     ],
+    "glance": [
+        "Pick a year, a region or a business unit and every sentence, bar and heading rewrites.",
+        "Bars to the left cost profit and bars to the right help it, on every line.",
+        "The panels do not filter each other when clicked; use the slicers.",
+    ],
 }
 
 REPORT_INFO = rh.ReportInfo(
@@ -619,11 +625,11 @@ REPORT_INFO = rh.ReportInfo(
         "forecast covers Nov and Dec.",
         "Figures are in $000. Costs print positive on the statement; a margin row's variance is in "
         "percentage points.",
-        "Favourable means more income or less cost than the comparison, on both pages.",
+        "Favourable means more income or less cost than the comparison, on every page.",
     ],
     built_from="Generated from Python in etl/: the star schema, the report pages, the theme and the "
-               "page 02 and Definitions tables. Page 02 was mocked up in HTML first and its "
-               "figures checked against pandas.",
+               "measure tables for pages 02 and 03. Both were mocked up in HTML first. Page 03 is drawn "
+               "by HTML Content Secure, a certified AppSource visual.",
     links=[("Read the case study", "https://www.milestonebi.com/pl-performance-outlook/"),
            ("Read the source", "https://github.com/owilliams84/powerbi-pl-performance-outlook")],
     coverage_measure="About Data Coverage",
@@ -656,7 +662,7 @@ REPORT_INFO = rh.ReportInfo(
 
 
 def help_pages(statement_visuals, definitions_name):
-    """About and How to use, for pages 01 and 02. Definitions is the glossary, so it gets a
+    """About and How to use, for pages 01 to 03. Definitions is the glossary, so it gets a
     button rather than a card. The visual lists are written here: page 01's matrix, KPI strip
     and slicers have no title, and every title on page 02 is a measure, so chart_titles finds
     only page 01's two chart titles."""
@@ -683,9 +689,20 @@ def help_pages(statement_visuals, definitions_name):
                      "The 8 accounts that helped or cost profit most",
                      "Fiscal year and Compare with buttons, and a Filters panel"],
             how_to=HOW_TO["plan"]),
+        rh.PageInfo(
+            name=glance_page.PAGE_NAME, title="At a Glance", ref="03",
+            question="What is the short version, in plain English?",
+            audience="Anyone who needs the answer without the detail.",
+            visuals=["A headline with the EBITDA landing and the gap to budget",
+                     "The statement, with a bar for each line's effect on profit",
+                     "What makes up the gap, largest first",
+                     "One line of plain English for each business unit",
+                     "Fiscal year, Region and Business unit slicers"],
+            how_to=HOW_TO["glance"]),
     ]
     tables = os.path.join(ROOT, "PL Performance and Outlook.SemanticModel", "definition", "tables")
-    measures = rh.measure_docs([Path(tables, "Metrics.tmdl"), Path(tables, "Plan Metrics.tmdl")])
+    measures = rh.measure_docs([Path(tables, "Metrics.tmdl"), Path(tables, "Plan Metrics.tmdl"),
+                                Path(tables, "Glance Metrics.tmdl")])
     about = rh.about_page(mp, THEME, help_masthead, "pgAbout", "pgGuide", REPORT_INFO, pages,
                           width=CANVAS_W, definitions_page=definitions_name)
     guide = rh.guide_page(mp, THEME, help_masthead, "pgGuide", REPORT_INFO, pages, measures,
@@ -749,6 +766,8 @@ def main():
             "section": obj(verticalAlignment=text("Top")),
             "outspacePane": obj(expanded=boolean(False)),
         },
+        # AppSource visuals the report uses. Desktop and the Service download them when it opens.
+        "publicCustomVisuals": [glance_page.HTML_VISUAL],
         # Two packages, not one. The SharedResources entry naming the base theme was missing,
         # and Desktop silently added it back on the first save - so the generated report.json and
         # the saved one disagreed until this matched.
@@ -780,11 +799,14 @@ def main():
     # Page 02 lives in its own module: it is built from design/plan-mockup.html with the
     # milestone-report-design helpers, and its measures come from etl/plan_model.py.
     plan, plan_visuals, plan_bookmarks = plan_page.build()
-    # Page 03 is the model's own data dictionary, from etl/milestone_dictionary.py.
+    # Page 03 is page 01's story in plain English, drawn by an AppSource visual that renders HTML.
+    glance, glance_visuals = glance_page.build()
+    # Page 04 is the model's own data dictionary, from etl/milestone_dictionary.py.
     definitions, definitions_visuals = milestone_dictionary.build_page(DICTIONARY)
     # About and How to use come first, and the report opens on About.
     builds = help_pages(visuals, definitions["name"]) + [
-        (page, visuals), (plan, plan_visuals), (definitions, definitions_visuals)]
+        (page, visuals), (plan, plan_visuals), (glance, glance_visuals),
+        (definitions, definitions_visuals)]
     write_json(os.path.join(DEFN, "pages", "pages.json"), {
         "$schema": V_PAGES,
         "pageOrder": [pg["name"] for pg, _ in builds],

@@ -1,0 +1,222 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "vStatementGlance",
+  "position": {
+    "x": 24,
+    "y": 160,
+    "z": 300,
+    "width": 916,
+    "height": 690,
+    "tabOrder": 300
+  },
+  "visual": {
+    "visualType": "htmlContent443BE3AD55E043BF878BED274D3A6865",
+    "query": {
+      "queryState": {
+        "content": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Glance Metrics"
+                    }
+                  },
+                  "Property": "Glance Statement HTML"
+                }
+              },
+              "queryRef": "Glance Metrics.Glance Statement HTML",
+              "nativeQueryRef": "Glance Statement HTML"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "stylesheet": [
+        {
+          "properties": {
+            "stylesheet": {
+              "expr": {
+                "Literal": {
+                  "Value": "'* { box-sizing: border-box; } #htmlContent { font-family: \"Segoe UI\", sans-serif; color: #3A3A3C; } h1, h2, p { margin: 0; } h1 { font-size: 26px; line-height: 1.25; font-weight: 600; color: #000000; } .sub { margin-top: 4px; font-size: 15px; line-height: 1.4; } .panel { padding: 12px 14px 6px; } h2 { font-size: 17px; line-height: 1.35; font-weight: 600; color: #000000; } .note { margin: 1px 0 8px; font-size: 13px; line-height: 1.4; color: #636366; } table { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0; font-variant-numeric: tabular-nums; } th, td { padding: 0 10px; border-top: 1px solid #E5E5EA; text-align: right; font-weight: 400; font-size: 14px; } th:first-child { text-align: left; } .st { padding: 8px 14px; } .st th, .st td { height: 39px; } .st th { white-space: nowrap; } .st thead th { height: 34px; border-top: 0; font-size: 12px; color: #636366; } .st thead .mid { text-align: center; } .st .s th, .st .s td { font-weight: 600; color: #000000; background: #F5F5F7; } .st .d th { padding-left: 26px; color: #636366; } .st .k { background: #000000; } .st .k th, .st .k td { height: 46px; font-weight: 600; color: #FFFFFF; background: #000000; border-top-color: #000000; } .b { display: grid; grid-template-columns: 1fr 1fr; height: 18px; align-items: center; } .b i { display: block; height: 14px; } .b .n { justify-self: end; background: #B3261E; } .b .p { background: #1E7A4C; } .k .b .n { background: #F08A80; } .k .b .p { background: #7CC9A2; } .b .r { padding-left: 8px; text-align: left; line-height: 18px; } .b .l { padding-right: 8px; text-align: right; line-height: 18px; } .dr th, .dr td { height: 43px; } .un th, .un td { height: 45px; } .dr i { display: block; height: 14px; } .cost { background: #000000; } .sales { background: #FF6A00; } .help { background: #1E7A4C; } .un th { color: #000000; } .un .say { text-align: left; } .bad { font-weight: 600; color: #B3261E; } .good { font-weight: 600; color: #1E7A4C; }'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "contentFormatting": [
+        {
+          "properties": {
+            "userSelect": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "noDataMessage": {
+              "expr": {
+                "Literal": {
+                  "Value": "'No figures for this selection.'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "compatibility": [
+        {
+          "properties": {
+            "legacyRendering": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "0.0D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "0.0D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "0.0D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "0.0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0.0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E5E5EA'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "4L"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'P&L statement: budget, landing and the effect of each line on profit'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
