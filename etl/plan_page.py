@@ -7,6 +7,8 @@ milestone-report-design library); this file is layout only. Measures come from t
 
 from __future__ import annotations
 
+import html_panels
+import milestone_html
 from milestone_pbir import (
     BODY, CANVAS_W, CARD, ACCENT, INK, MUTED, INK_FILL, SLATE, Fields, action_button, axis,
     button_slicer, categorical_filter, colour, column, dynamic_chrome, dynamic_text, filter_panel,
@@ -55,23 +57,11 @@ def build() -> tuple[dict, list[dict], list[dict]]:
     ))
     v.append(button_slicer("vMetricPlan", 494, 338, 208, 40, 610, "Plan Chart Line", "Line", "EBITDA", 2))
 
-    v.append(visual(
-        "vVarPlan", "columnChart", 728, 332, 688, 264, 620,
-        query={"queryState": {
-            "Category": {"projections": [column("Date", "Month")]},
-            "Y": {"projections": [F.m("Chart Variance", "Variance")]},
-            "Tooltips": {"projections": [F.m("Chart Actual", "Actual"), F.m("Chart Comparison", "Comparison")]}},
-            "sortDefinition": sort_by(column("Date", "Month"), "Ascending")},
-        objects={
-            "categoryAxis": axis(), "valueAxis": axis(gridlines=True, labelDisplayUnits=lit(1000)),
-            "legend": obj(show=lit(False)),
-            "labels": [{"properties": {"show": lit(True), "fontSize": lit(8.0), "color": colour(BODY),
-                                       "labelDisplayUnits": lit(1000)}}],
-            "dataPoint": [{"properties": {"fill": {"solid": {"color": F.expr("Chart Variance Colour")}}},
-                           "selector": {"data": [{"dataViewWildcard": {"matchingOption": 1}}]}}],
-        },
-        container=dynamic_chrome(F.expr("Plan Title Variance Chart"), F.expr("Plan Subtitle Variance Chart")),
-    ))
+    # Revenue down to net income, each as a share of its own plan: markup and measure in html_panels.py.
+    v.append(milestone_html.html(
+        "vDrainPlan", 728, 332, 688, 264, 620, html_panels.ENTITY, html_panels.DRAIN_MEASURE, html_panels.DRAIN_CSS,
+        "Five tanks, revenue to net income, each filled to its share of the budget or the prior year.",
+        "No figures match these choices."))
 
     unit_objects = pivot_objects()
     unit_objects["values"] = F.values_with_colour("EBITDA Variance Colour", "EBITDA Variance $000")

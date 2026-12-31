@@ -24,6 +24,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import html_panels
 import milestone_dictionary
 from dictionary_config import DICTIONARY
 
@@ -418,6 +419,7 @@ def main() -> None:
         write_lines(TABLES / f"{name}.tmdl", disconnected_table_tmdl(name, doc_text, columns, rows, tag))
     add_table_refs(MODEL, [ENTITY, *DISCONNECTED], after="ref table 'Report View'")
     print(f"{ENTITY}: {n} measures; toggle tables: {', '.join(DISCONNECTED)}")
+    print(f"{html_panels.ENTITY}: {html_panels.install_model(TABLES.parent)} measures")
     # The Metric definitions page: a description on every measure (the hand-written Metrics table
     # included), three calculated tables over the model's own metadata, and the page's measures.
     milestone_dictionary.install_model(

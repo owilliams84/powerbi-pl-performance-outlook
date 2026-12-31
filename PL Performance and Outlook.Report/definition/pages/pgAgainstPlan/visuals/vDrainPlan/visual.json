@@ -1,0 +1,215 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "vDrainPlan",
+  "position": {
+    "x": 728,
+    "y": 332,
+    "z": 620,
+    "width": 688,
+    "height": 264,
+    "tabOrder": 620
+  },
+  "visual": {
+    "visualType": "htmlContent443BE3AD55E043BF878BED274D3A6865",
+    "query": {
+      "queryState": {
+        "content": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Panel Metrics"
+                    }
+                  },
+                  "Property": "Plan Drain HTML"
+                }
+              },
+              "queryRef": "Panel Metrics.Plan Drain HTML",
+              "nativeQueryRef": "Plan Drain HTML"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "stylesheet": [
+        {
+          "properties": {
+            "stylesheet": {
+              "expr": {
+                "Literal": {
+                  "Value": "'* { box-sizing: border-box; } #htmlContent { font-family: \"Segoe UI\", sans-serif; color: #3A3A3C; } h1, h2, p { margin: 0; } h1 { font-size: 28px; line-height: 1.25; font-weight: 600; color: #000000; } .sub { margin-top: 4px; font-size: 15px; line-height: 1.4; } .panel { position: relative; padding: 12px 18px; } h2 { font-size: 17px; line-height: 1.35; font-weight: 600; color: #000000; } .note { margin: 1px 0 8px; font-size: 13px; line-height: 1.4; color: #636366; } .row { display: flex; align-items: center; height: 27px; font-size: 14px; } .row span { flex: 1; } .row span i { display: block; height: 14px; background: #C7C7CC; } .row b { text-align: right; font-weight: 600; color: #000000; } .panel .note { margin-bottom: 4px; } .cs { display: flex; gap: 14px; } .co { flex: 1; min-width: 0; text-align: center; } .up, .down { font-size: 18px; line-height: 24px; font-weight: 600; white-space: nowrap; animation: show .4s calc(1s + var(--i) * .35s) backwards; } .up { color: #1E7A4C; } .down { color: #B3261E; } .tank { position: relative; height: 120px; margin: 2px 0 6px; } .tank i { position: absolute; left: 2px; right: 2px; bottom: 0; background: #000000; transform-origin: bottom; animation: fill .9s ease-in-out calc(.5s + var(--i) * .35s) backwards; } .tank b { position: absolute; left: 0; right: 0; bottom: 0; border: 2px dashed #8E8E93; } @keyframes fill { from { transform: scaleY(var(--f)); } } @keyframes show { from { opacity: 0; } } .cn { font-size: 13px; line-height: 1.35; color: #636366; white-space: nowrap; } .cn b { font-size: 14px; color: #000000; } @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "contentFormatting": [
+        {
+          "properties": {
+            "noDataMessage": {
+              "expr": {
+                "Literal": {
+                  "Value": "'No figures match these choices.'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "compatibility": [
+        {
+          "properties": {
+            "legacyRendering": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "0.0D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "0.0D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "0.0D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "0.0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0.0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E5E5EA'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "4L"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Five tanks, revenue to net income, each filled to its share of the budget or the prior year.'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

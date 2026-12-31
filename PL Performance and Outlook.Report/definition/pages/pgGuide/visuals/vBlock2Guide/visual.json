@@ -6,7 +6,7 @@
     "y": 140,
     "z": 102,
     "width": 400,
-    "height": 663,
+    "height": 627,
     "tabOrder": 102
   },
   "visual": {
@@ -205,7 +205,7 @@
                     }
                   },
                   {
-                    "value": "The KPI strip is the full-year forecast: revenue, EBITDA, EBITDA margin, EBITDA against budget and net income.",
+                    "value": "The KPI strip is the full-year forecast against the year before, and EBITDA against budget.",
                     "textStyle": {
                       "fontSize": "10.0pt",
                       "color": "#000000"
@@ -323,7 +323,7 @@
                     }
                   },
                   {
-                    "value": "Revenue and EBITDA on the line chart switch both monthly charts.",
+                    "value": "Revenue and EBITDA switch the monthly chart. Click a month to filter the page to it.",
                     "textStyle": {
                       "fontSize": "10.0pt",
                       "color": "#000000"
@@ -343,25 +343,6 @@
                   },
                   {
                     "value": "Top and Bottom on the account table show the 8 accounts that helped or cost profit most.",
-                    "textStyle": {
-                      "fontSize": "10.0pt",
-                      "color": "#000000"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "•  ",
-                    "textStyle": {
-                      "fontSize": "10.0pt",
-                      "color": "#000000",
-                      "fontWeight": "bold"
-                    }
-                  },
-                  {
-                    "value": "Hover a variance column for the actual and the comparison.",
                     "textStyle": {
                       "fontSize": "10.0pt",
                       "color": "#000000"
