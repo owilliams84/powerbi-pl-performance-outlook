@@ -266,7 +266,7 @@
                     }
                   },
                   {
-                    "value": "KPI strip: the full-year forecast and EBITDA against budget",
+                    "value": "KPI strip: the full-year forecast against the year before and the budget",
                     "textStyle": {
                       "fontSize": "9.5pt",
                       "color": "#000000"

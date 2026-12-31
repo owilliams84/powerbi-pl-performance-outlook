@@ -121,6 +121,9 @@ same margin squeeze.
 - **A filter panel** (Region, Business Unit) opens over the page from two bookmarks. Business-unit
   pools use `ALLSELECTED` so the panel applies; the account pool uses `ALL`, because the Top/Bottom
   filter would otherwise shrink it to the eight rows on screen.
+- **Where the profit went is HTML**, drawn by the same visual as page 03: revenue, gross profit, EBITDA, EBIT and
+  net income, each filled to its share of the budget or the year before. It replaced the month-by-month variance chart, so the Revenue or
+  EBITDA button now drives the line chart only. Page 01's five cards are drawn the same way.
 - **Every sentence is a measure** - the standfirst, titles and subtitles rewrite with each choice.
   The standfirst judges the margin, not the two growth rates: its first version read "costs moved
   in step with sales" for +37.7% revenue against +4.0% EBITDA.
@@ -171,14 +174,13 @@ is About, How to use, P&L Statement, Against Plan, At a Glance, Definitions.
 
 ```
 PL Performance and Outlook.pbip
-├── PL Performance and Outlook.SemanticModel/   TMDL: 18 tables, 141 measures, 6 relationships
+├── PL Performance and Outlook.SemanticModel/   TMDL: 19 tables, 143 measures, 6 relationships
 ├── PL Performance and Outlook.Report/          PBIR: 6 pages, 98 visuals, 2 bookmarks, theme, mark
 ├── data/                                       not committed - see "Where the data comes from"
 ├── design/                                     the HTML mockup page 02 was built from
 ├── web/pl-performance-outlook.json             the aggregate summary the website page reads
 └── etl/
     ├── build_star_schema.py                    source workbook -> star schema
-    ├── build_icons.py                          draws the five KPI strip icons into etl/assets/
     ├── build_report.py                         generates every PBIR visual, the theme and the band
     ├── plan_model.py                           generates page 02's measure table and toggle tables
     ├── plan_page.py                            page 02's visuals and filter-panel bookmarks
@@ -187,6 +189,10 @@ PL Performance and Outlook.pbip
     ├── glance_templates.py                    page 03's HTML and stylesheet, shared by the model and the preview
     ├── glance_preview.py                      draws page 03 without Power BI and checks its HTML
     ├── verify_glance.dax                      page 03's text, checked in DAX query view
+    ├── html_panels.py                         page 01's cards and page 02's profit panel: templates and stylesheet
+    ├── html_panels_preview.py                 the same panels from the CSVs, in pandas, and their DAX checks
+    ├── verify_html_panels.dax                 those checks for the whole company: 9, run in DAX query view
+    ├── milestone_html.py                      shared helpers for HTML drawn by a DAX measure
     ├── report_help.py                          the About and How to use pages (vendored library)
     ├── milestone_pbir.py                       shared report/DAX/TMDL helpers (vendored library)
     ├── comparison_expected.py                  page 02's figures from the CSVs, in pandas
@@ -209,8 +215,8 @@ than a path.
 Two things worth knowing if you restyle it. The theme applies a white card background and a
 hairline border to **every** visual, textboxes included - so a textbox meant to sit on the dark
 band needs `background: show=false` declared explicitly, or its white text lands on a white box and
-vanishes. And the KPI card puts its label below the value: below about 96px the labels clip
-silently rather than wrapping.
+vanishes. And an HTML visual shows a scrollbar when its content is taller than its box, so the cards on
+page 01 are drawn to fit theirs.
 
 ## Publishing to the Power BI Service
 
@@ -278,10 +284,10 @@ metadata with `INFO.VIEW.MEASURES()` at refresh, so the page lists every measure
 description stored on it, its formula line by line, the measures it is built from and everything
 that calls it. Pick a measure and it says what else moves if that measure changes.
 
-- 141 measures, all with a written description (83 had none before this page). The
+- 143 measures, all with a written description (83 had none before this page). The
   build fails on a measure without one.
-- 276 calls from one measure to another, found in DAX by searching each formula for the other
-  names. The same parse written independently in Python finds the same 276.
+- 284 calls from one measure to another, found in DAX by searching each formula for the other
+  names. The same parse written independently in Python finds the same 284.
 - The formula is split into one row per line (`PATHITEM` over the line breaks) because a formula
   in a single cell cannot scroll.
 
@@ -293,7 +299,7 @@ Download [the dataset](https://www.kaggle.com/datasets/irfansharif/generalledger
 `Data file for students.xlsx` in `data/source/`, then:
 
 ```bash
-python etl/build_star_schema.py && python etl/glance_model.py && python etl/plan_model.py && python etl/build_report.py
+python etl/build_star_schema.py && python etl/glance_model.py && python etl/plan_model.py && python etl/build_report.py && python etl/html_panels_preview.py
 ```
 
 The first script turns the ledger into the CSV star schema the model reads; the second and

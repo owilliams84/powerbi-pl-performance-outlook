@@ -15,7 +15,9 @@ import time
 from pathlib import Path
 
 import glance_page
+import html_panels
 import milestone_dictionary
+import milestone_html
 import milestone_pbir as mp
 import plan_page
 import report_help as rh
@@ -35,14 +37,6 @@ V_VERSION = f"{SCHEMA}/versionMetadata/1.0.0/schema.json"
 
 THEME_FILE = "MilestoneTheme.json"
 MARK_FILE = "MilestoneMark.svg"
-# KPI strip icons, drawn by etl/build_icons.py: registered name -> file in etl/assets.
-KPI_ICONS = {
-    "KpiRevenue.svg": "kpi-revenue.svg",
-    "KpiEbitda.svg": "kpi-ebitda.svg",
-    "KpiMargin.svg": "kpi-margin.svg",
-    "KpiBudget.svg": "kpi-budget.svg",
-    "KpiNetIncome.svg": "kpi-net-income.svg",
-}
 
 # ---------------------------------------------------------------- palette
 # milestonebi.com's own tokens, so this reads as the same studio's work as the other three
@@ -241,52 +235,6 @@ def slicer(name, x, y, w, h, z, entity, prop, header, mode="Dropdown",
             "items": obj(fontColor=fill(BODY), textSize=num(9.5), background=fill(SURFACE)),
         },
         "visualContainerObjects": vco,
-    })
-
-
-def kpi_card(name, x, y, w, h, z, entries):
-    """One multi-value card rather than a row of single-value cards - cardVisual takes
-    several projections natively and keeps the tiles aligned to one grid."""
-    return visual(name, x, y, w, h, z, {
-        "visualType": "cardVisual",
-        "query": {"queryState": {"Data": {"projections": [
-            measure_field("Metrics", prop, display) for prop, display, _ in entries]}}},
-        # value/label/accentBar all carry a _selectorHint of "default": without the id
-        # selector these validate cleanly and then render unchanged.
-        "objects": {
-            "general": obj(),
-            "value": [{"properties": {
-                "fontSize": num(17), "bold": boolean(True), "fontColor": fill(INK),
-                "fontFamily": text("Segoe UI"), "horizontalAlignment": text("Left"),
-                "labelDisplayUnits": text("1")},
-                "selector": {"id": "default"}}],
-            "label": [{"properties": {
-                "show": boolean(True), "fontSize": num(8.5), "fontColor": fill(MUTED),
-                "bold": boolean(False), "position": text("belowValue"),
-                "horizontalAlignment": text("Left")},
-                "selector": {"id": "default"}}],
-            "accentBar": [{"properties": {
-                "show": boolean(True), "color": fill(ACTUAL), "width": integer(3)},
-                "selector": {"id": "default"}}],
-            # One icon per tile, to the left of its value. The shared settings sit on the
-            # default selector; each tile's picture is set against its own measure.
-            "image": [{"properties": {
-                "show": boolean(True), "position": text("Left"), "fit": text("Fit"),
-                "fixedSize": boolean(True), "size": integer(30), "imageAreaSize": integer(34),
-                "padding": integer(6)},
-                "selector": {"id": "default"}}] + [
-                {"properties": {
-                    "imageType": text("image"),
-                    "image": {"image": {
-                        "name": lit(f"'{icon}'"),
-                        "url": {"expr": {"ResourcePackageItem": {
-                            "PackageName": "RegisteredResources", "PackageType": 1,
-                            "ItemName": icon}}},
-                        "scaling": lit("'Fit'")}}},
-                 "selector": {"metadata": f"Metrics.{prop}"}}
-                for prop, _, icon in entries],
-        },
-        "visualContainerObjects": container(),
     })
 
 
@@ -505,14 +453,11 @@ def build_page():
                           "Report View", "View", "VIEW", mode="Basic", orientation=1,
                           preselect=["Full-Year Landing"], alias="v"))
 
-    # 96px, not less: the card puts its label below the value, and at 84 the labels clip.
-    visuals.append(kpi_card("vKpiStrip00000001", 596, 152, 820, 96, nxt(), [
-        ("KPI Revenue FC", "Revenue", "KpiRevenue.svg"),
-        ("KPI EBITDA FC", "EBITDA", "KpiEbitda.svg"),
-        ("KPI EBITDA Margin FC", "EBITDA %", "KpiMargin.svg"),
-        ("KPI EBITDA Var BUD", "vs budget", "KpiBudget.svg"),
-        ("KPI Net Income FC", "Net income", "KpiNetIncome.svg"),
-    ]))
+    # Markup and measure in html_panels.py.
+    visuals.append(milestone_html.html(
+        "vKpiStrip00000001", 596, 152, 820, 96, nxt(), html_panels.ENTITY, html_panels.CARDS_MEASURE, html_panels.CARDS_CSS,
+        "Cards: revenue, EBITDA, EBITDA margin and net income for the year against the year before, and EBITDA against budget.",
+        "No figures match these choices."))
 
     visuals.append(statement_matrix("vStatement0000001", 24, 260, 884, 624, nxt()))
     visuals.append(monthly_chart("vMonthly000000001", 924, 260, 492, 300, nxt()))
@@ -588,8 +533,7 @@ HOW_TO = {
     "statement": [
         "Pick a view (YTD Performance, Full-Year Landing or Forecast Revision) to change the "
         "statement's columns and their headings.",
-        "The KPI strip is the full-year forecast: revenue, EBITDA, EBITDA margin, EBITDA against "
-        "budget and net income.",
+        "The KPI strip is the full-year forecast against the year before, and EBITDA against budget.",
         "Hover a business unit's bar for its EBITDA forecast.",
         "Click a business unit's bar to filter the statement, the KPI strip and the monthly chart to it.",
     ],
@@ -598,9 +542,8 @@ HOW_TO = {
         "button in each is always selected.",
         "Filters opens a panel with Region and Business unit. Done, or a click outside it, closes "
         "it. The line under the button lists what is applied.",
-        "Revenue and EBITDA on the line chart switch both monthly charts.",
+        "Revenue and EBITDA switch the monthly chart. Click a month to filter the page to it.",
         "Top and Bottom on the account table show the 8 accounts that helped or cost profit most.",
-        "Hover a variance column for the actual and the comparison.",
         "The titles and the summary line rewrite with each choice.",
     ],
     "glance": [
@@ -628,7 +571,7 @@ REPORT_INFO = rh.ReportInfo(
         "Favourable means more income or less cost than the comparison, on every page.",
     ],
     built_from="Generated from Python in etl/: the star schema, the report pages, the theme and the "
-               "measure tables for pages 02 and 03. Both were mocked up in HTML first. Page 03 is drawn "
+               "measure tables for pages 02 and 03. Both were mocked up in HTML first. Page 03, the KPI strip and the profit panel are drawn "
                "by HTML Content Secure, a certified AppSource visual.",
     links=[("Read the case study", "https://www.milestonebi.com/pl-performance-outlook/"),
            ("Read the source", "https://github.com/owilliams84/powerbi-pl-performance-outlook")],
@@ -672,7 +615,7 @@ def help_pages(statement_visuals, definitions_name):
             question="Where does the year stand, and where will it land?",
             audience="Finance and FP&A teams reviewing the year against budget.",
             visuals=["View switcher: YTD Performance, Full-Year Landing, Forecast Revision",
-                     "KPI strip: the full-year forecast and EBITDA against budget",
+                     "KPI strip: the full-year forecast against the year before and the budget",
                      "The statement: 21 P&L lines, Revenue to Net Income"]
                     + rh.chart_titles(statement_visuals)
                     + ["Fiscal year, Region and Business unit slicers"],
@@ -684,7 +627,7 @@ def help_pages(statement_visuals, definitions_name):
             visuals=["A summary line that rewrites with each choice",
                      "Cards: revenue, EBITDA, business units ahead, accounts",
                      "Revenue or EBITDA by month, actual against the comparison",
-                     "The monthly variance, actual less comparison",
+                     "Revenue down to net income, each as a share of its plan",
                      "EBITDA by business unit, sorted by variance",
                      "The 8 accounts that helped or cost profit most",
                      "Fiscal year and Compare with buttons, and a Filters panel"],
@@ -774,7 +717,6 @@ def main():
         "resourcePackages": [
             {"name": "RegisteredResources", "type": "RegisteredResources",
              "items": [{"name": MARK_FILE, "path": MARK_FILE, "type": "Image"}]
-                      + [{"name": n, "path": n, "type": "Image"} for n in KPI_ICONS]
                       + [{"name": THEME_FILE, "path": THEME_FILE, "type": "CustomTheme"}]},
             {"name": "SharedResources", "type": "SharedResources",
              "items": [{"name": "CY25SU12", "path": "BaseThemes/CY25SU12.json",
@@ -787,8 +729,6 @@ def main():
     write_json(os.path.join(resources, THEME_FILE), build_theme())
     shutil.copyfile(os.path.join(HERE, "assets", "milestone-mark.svg"),
                     os.path.join(resources, MARK_FILE))
-    for registered, source in KPI_ICONS.items():
-        shutil.copyfile(os.path.join(HERE, "assets", source), os.path.join(resources, registered))
     # The report used to ship a theme under its own name; Desktop caches themes by file name, so
     # the old one is removed rather than left to shadow the new palette.
     stale = os.path.join(resources, "PLPerformanceTheme.json")
